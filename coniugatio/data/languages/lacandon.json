@@ -2,7 +2,7 @@
   "slug": "lacandon",
   "name": "lacandón",
   "endonym": "jach t'aan",
-  "variant": "maya lacandón del sur",
+  "variant": "maya lacandón",
   "region": "Lacanjá Chansayab, Selva Lacandona (Chiapas)",
   "family": "maya",
   "area": "mesoamerica",
@@ -57,12 +57,12 @@
   },
   "source": {
     "short": "Hofling, Lacandon Maya–Spanish–English Dictionary (2014)",
-    "full": "Charles Andrew Hofling con Florinda Chanaj Kin, Lacandon Maya–Spanish–English Dictionary / Diccionario maya lacandón–español–inglés (University of Utah Press, 2014), a partir de los datos de Una Canger y Henrik Bergqvist. Variante del sur, de Lacanjá Chansayab."
+    "full": "Charles Andrew Hofling con Florinda Chanaj Kin, Lacandon Maya–Spanish–English Dictionary / Diccionario maya lacandón–español–inglés (University of Utah Press, 2014), a partir de los datos de Una Canger y Henrik Bergqvist. Habla de Lacanjá Chansayab."
   },
   "about": [
-    "El lacandón es una lengua maya de la rama yucateca, junto con el maya yucateco, el itza' y el mopán. Lo hablan unas mil personas en la Selva Lacandona de Chiapas: los del norte en Najá y Metzabok, y los del sur en Lacanjá Chansayab.",
+    "El lacandón es una lengua maya de la rama yucateca, junto con el maya yucateco, el itza' y el mopán. Lo hablan unas mil personas en la Selva Lacandona de Chiapas, en comunidades como Najá, Metzabok y Lacanjá Chansayab.",
     "Sus hablantes se llaman a sí mismos jach winik, «hombres verdaderos», y a su lengua jach t'aan, «la lengua verdadera». Lacandón viene del nombre de un antiguo pueblo chol, Lakam Tun, «piedra grande».",
-    "Esta página sigue la variante del sur que registra Hofling. Como en mopán, la persona va pegada al verbo (kinbin «voy») y hay una sexta vocal, la ä. La antigua l se pronuncia r: kurtaar «sentarse», 'ookar «entrar»."
+    "Esta página sigue el lacandón de Lacanjá Chansayab que registra Hofling. Como en mopán, la persona va pegada al verbo (kinbin «voy») y hay una sexta vocal, la ä. La antigua l se pronuncia r: kurtaar «sentarse», 'ookar «entrar»."
   ],
   "orthography": {
     "intro": "Usamos el alfabeto maya que sigue Hofling, con ts en lugar de tz: 6 vocales, que pueden ser cortas, largas o largas con tono alto (áa), y consonantes simples o glotalizadas. El apóstrofo (') marca una consonante glotalizada (k', t') o un saltillo; toda palabra que empieza con vocal lleva saltillo: 'irik.",

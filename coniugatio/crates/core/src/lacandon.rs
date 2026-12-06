@@ -1,4 +1,4 @@
-//! Conjugation for Lacandon Maya (Southern Lacandon of Lacanjá Chansayab),
+//! Conjugation for Lacandon Maya (as spoken in Lacanjá Chansayab),
 //! written with the ALMG alphabet as Hofling records it (initial glottal
 //! stops, high tone on long vowels), with ts for tz: a ä e i o u (long aa,
 //! high tone áa); b ch ch' j k k' m n p p' r s t t' ts ts' w x y '.
