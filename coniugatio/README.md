@@ -2,7 +2,7 @@
 
 A website where people can learn about indigenous languages and conjugate their verbs, built with the Mati Mati brand.
 
-Live site: https://nojsuon.github.io/matimati/coniugatio/ (in English: https://nojsuon.github.io/matimati/coniugatio/en/)
+Live site: https://nojsun.github.io/matimati/coniugatio/ (in English: https://nojsun.github.io/matimati/coniugatio/en/)
 
 ## How it works
 

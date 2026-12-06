@@ -80,7 +80,7 @@ cargo test --workspace --exclude epi-olmec-wasm
 
 ## Publishing
 
-It is published with the Mati Mati site at https://nojsuon.github.io/matimati/epi-olmec/: every push to `main` rebuilds the fonts and the site (`scripts/build-projects.sh`, run by the root `.github/workflows/pages.yml`).
+It is published with the Mati Mati site at https://nojsun.github.io/matimati/epi-olmec/: every push to `main` rebuilds the fonts and the site (`scripts/build-projects.sh`, run by the root `.github/workflows/pages.yml`).
 
 ## Sources
 

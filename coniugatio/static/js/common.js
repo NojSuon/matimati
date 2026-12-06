@@ -21,6 +21,8 @@ export const t = (es, en, zh) => (LANG === "zh" ? zh ?? en : EN ? en : es);
 export const PREFIX = LANG === "es" ? "" : `${LANG}/`;
 // Home page of the current language, relative to <base href>.
 export const HOME = PREFIX || "./";
+// The main Mati Mati site, one level up from /matimati/coniugatio/.
+export const MAIN_SITE = `../${PREFIX}`;
 
 // Donations, on Ko-fi.
 export const DONATE_URL = "https://ko-fi.com/suondilut";
@@ -125,7 +127,7 @@ export function renderHeader(current) {
           <ul>
             ${link(HOME, t("Inicio", "Home", "首页"), "home")}
             ${link(`${HOME}#lenguas`, t("Lenguas", "Languages", "语言"), "lenguas")}
-            ${link(`${HOME}#mati`, "Mati Mati", "mati")}
+            <li><a href="${MAIN_SITE}" title="${t("Volver a Mati Mati", "Back to Mati Mati", "返回 Mati Mati")}"><span aria-hidden="true">← </span>Mati Mati</a></li>
           </ul>
         </nav>
         <span class="lang-switches seg" role="group" aria-label="${t("Idioma", "Language", "语言")}">${SWITCH.map((l) =>
@@ -216,7 +218,7 @@ export function renderFooter() {
   if (!el) return;
   el.innerHTML = `
     <div class="wrap">
-      <a class="brand" href="${HOME}">${LOGO_WHITE()}<span class="brand-text"><strong>Mati Mati</strong></span></a>
+      <a class="brand" href="${MAIN_SITE}" title="${t("Volver a Mati Mati", "Back to Mati Mati", "返回 Mati Mati")}">${LOGO_WHITE()}<span class="brand-text"><strong>Mati Mati</strong></span></a>
       <p>${t("Aprende, preserva y comparte lenguas indígenas.", "Learn, preserve and share Indigenous languages.", "学习、保护和分享原住民语言。")}<br>
         ${t("Síguenos en", "Follow us at", "关注我们：")} <a href="https://www.instagram.com/matidemati" rel="noopener">@matidemati</a>.</p>
       ${donateLink("pill donate donate--footer")}

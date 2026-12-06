@@ -159,6 +159,20 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
+/* Back to the main Mati Mati site. */
+.main-site-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: inherit;
+  font-size: 15px;
+  opacity: 0.85;
+  text-underline-offset: 3px;
+}
+
+.main-site-link:hover {
+  opacity: 1;
+}
+
 .menu {
   display: flex;
   flex-direction: column;

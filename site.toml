@@ -5,7 +5,7 @@ name = "Mati Mati"
 
 # Public address, without a trailing slash. Change it when the site moves to
 # its own domain (e.g. "https://matimati.org").
-url = "https://nojsuon.github.io/matimati"
+url = "https://nojsun.github.io/matimati"
 
 # Contact email. While it is empty, the contact page points to Instagram.
 email = ""
@@ -64,7 +64,7 @@ button = "阅读杂志"
 [[projects]]
 id = "conjugador"
 image = "img/proyectos/conjugador.svg"
-url = "https://nojsuon.github.io/matimati/coniugatio/"
+url = "https://nojsun.github.io/matimati/coniugatio/"
 tool = true
 
 [projects.text.es]
@@ -78,19 +78,19 @@ name = "Verb conjugator"
 tag = "Tool"
 description = "Pick a language, type a verb and see how it changes with each person and tense."
 button = "Open the conjugator"
-url = "https://nojsuon.github.io/matimati/coniugatio/en/"
+url = "https://nojsun.github.io/matimati/coniugatio/en/"
 
 [projects.text.zh]
 name = "动词变位工具"
 tag = "工具"
 description = "选择一种语言，输入一个动词，看看它如何随人称和时态变化。"
 button = "打开变位工具"
-url = "https://nojsuon.github.io/matimati/coniugatio/zh/"
+url = "https://nojsun.github.io/matimati/coniugatio/zh/"
 
 [[projects]]
 id = "buul"
 image = "img/proyectos/buul.svg"
-url = "https://nojsuon.github.io/matimati/buul/"
+url = "https://nojsun.github.io/matimati/buul/"
 tool = true
 
 [projects.text.es]
@@ -114,7 +114,7 @@ button = "玩 Buul"
 [[projects]]
 id = "chinamitl"
 image = "img/proyectos/chinamitl.svg"
-url = "https://nojsuon.github.io/matimati/chinamitl/"
+url = "https://nojsun.github.io/matimati/chinamitl/"
 tool = true
 
 [projects.text.es]

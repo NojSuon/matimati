@@ -53,6 +53,10 @@ export default function LeftSidebar({ opponent, mode, onStart, onJoin, onOpen, t
       <header className="brand">
         <h1>Buul</h1>
         <p>{t.subtitle}</p>
+        <a className="main-site-link" href={t.mainSite.href}>
+          <span aria-hidden="true">← </span>
+          {t.mainSite.label}
+        </a>
       </header>
       <hr className="rule" />
 

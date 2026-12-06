@@ -108,6 +108,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
 .pill.donate { background: var(--jacaranda); color: #fff; }
 .pill.donate:hover { background: var(--berenjena); }
 .pill.about-btn { background: var(--panel); color: var(--c-teal); border: 1px solid var(--line); }
+/* Back to the main Mati Mati site. */
+.pill.home-link { background: var(--panel); color: var(--c-teal); border: 1px solid var(--line); text-decoration: none; white-space: nowrap; }
+.pill.home-link:hover { background: var(--espuma); }
+.home-logo { display: block; }
 .pill.about-btn:hover { background: var(--espuma); }
 .pill.theme-btn { background: var(--panel); color: var(--c-plum); border: 1px solid var(--line); padding: 8px 10px; }
 :root[data-theme='dark'] .pill.theme-btn { color: #f2c66d; }
