@@ -675,6 +675,8 @@ table.data td .lang { font-size: 20px; }
 .tense .person { font-size: 14px; color: var(--mati-cafe-tierra); }
 .tense .lang { font-size: 19px; }
 .tense .es { display: block; font-size: 14px; line-height: 1.35; color: var(--mati-cafe-tierra); margin-top: 2px; }
+.lang:lang(jje) { font-family: "Fredoka", "Noto Sans KR", "Noto Sans", system-ui, sans-serif; }
+.tense .rom, .result-head .rom { display: block; font-size: 14px; line-height: 1.35; font-style: italic; color: var(--mati-cafe-tierra); margin-top: 2px; }
 .tense .clitic { color: var(--serie-acento); }
 
 .learn-more { margin-top: 32px; }

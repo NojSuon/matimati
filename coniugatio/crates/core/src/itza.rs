@@ -534,6 +534,7 @@ impl Conjugation {
                             es_plural: pl.as_ref().and_then(|_| es(tense, person, true)),
                             singular: sg.unwrap_or_default(),
                             plural: pl,
+                            ..Default::default()
                         })
                     })
                     .collect(),
@@ -548,6 +549,7 @@ impl Conjugation {
                 .or_else(|| opts.es().map(str::to_string)),
             note: entry.and_then(|e| e.note.clone()),
             tables,
+            ..Default::default()
         })
     }
 }

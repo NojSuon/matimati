@@ -35,7 +35,7 @@
     "En 2010 la UNESCO declaró el jejueo en peligro crítico. Calculó entre cinco y diez mil hablantes, pero los autores de la gramática creen que hoy quedan muchos menos con fluidez, casi todos mayores de 70 años. Desde la Ley de la Lengua de Jeju de 2007 hay esfuerzos por enseñarla, escribirla y grabar a sus últimos hablantes."
   ],
   "orthography": {
-    "intro": "El jejueo se escribe en hangeul, el alfabeto coreano, con una letra más: ㆍ, la «alae a». Aquí lo escribimos en la romanización de la gramática de Yang, Yang y O'Grady, que da una letra latina por cada letra del hangeul (aw = ㆍ), y separamos con guiones las piezas del verbo, como hace el libro: meog-eoms-jeo «está comiendo».",
+    "intro": "El jejueo se escribe en hangeul, el alfabeto coreano, con una letra más: ㆍ, la «alae a». Aquí lo escribimos en la romanización de la gramática de Yang, Yang y O'Grady, que da una letra latina por cada letra del hangeul (aw = ㆍ), y separamos con guiones las piezas del verbo, como hace el libro: meog-eoms-jeo «está comiendo». Las tablas del conjugador muestran cada forma en hangeul, con su lectura en la romanización McCune–Reischauer debajo (먹어ᇝ저, mŏgŏmjŏ; la ㆍ se escribe ă). El verbo se escribe en la romanización del libro.",
     "letters": [
       { "letter": "b (ㅂ)", "ipa": "p", "word": "be", "meaning": "barco; barriga" },
       { "letter": "p (ㅍ)", "ipa": "pʰ", "word": "pe", "meaning": "boleto" },
