@@ -8,6 +8,9 @@
     document.documentElement.dataset.theme = "light";
     try {
       if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      // ?lang=en or ?lang=es (used by links from the main Mati Mati site) wins and is remembered.
+      var urlLang = new URLSearchParams(location.search).get("lang");
+      if (urlLang === "en" || urlLang === "es") localStorage.setItem("lang", urlLang);
       if (localStorage.getItem("lang") === "en") document.documentElement.lang = "en";
     } catch (e) {}
   </script>
