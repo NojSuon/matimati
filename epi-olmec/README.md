@@ -80,9 +80,7 @@ cargo test --workspace --exclude epi-olmec-wasm
 
 ## Publishing
 
-Every push to `main` rebuilds the fonts and the site and deploys them to GitHub Pages (`.github/workflows/pages.yml`).
-
-One-time setup: Settings → Pages → Source: "GitHub Actions".
+It is published with the Mati Mati site at https://nojsuon.github.io/matimati/epi-olmec/: every push to `main` rebuilds the fonts and the site (`scripts/build-projects.sh`, run by the root `.github/workflows/pages.yml`).
 
 ## Sources
 

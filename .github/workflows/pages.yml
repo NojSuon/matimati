@@ -1,4 +1,6 @@
-# Builds the site (Rust → static files) and publishes it to GitHub Pages on
+# Builds the site (Rust → static files), plus the four projects in buul/,
+# chinamitl/, coniugatio/ and epi-olmec/ under /<repo>/<project>/, and publishes
+# it all to GitHub Pages on
 # every push to main, and every 3 hours so new Instagram posts appear on their
 # own. (GitHub can delay scheduled runs by hours, so a single daily run could
 # miss a whole day; an off-hour minute is delayed less than :00.)
@@ -32,9 +34,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust with the WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            coniugatio
+            epi-olmec
+
+      - name: Install wasm-bindgen
+        uses: taiki-e/install-action@v2
+        with:
+          # Keep in sync with coniugatio/ and epi-olmec/crates/wasm/Cargo.toml
+          tool: wasm-bindgen@0.2.100
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Test
         run: cargo test
@@ -46,6 +66,9 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           # Only for "EAA…" tokens, if the account isn't found by its handle.
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+
+      - name: Build the projects into dist/<project>/
+        run: scripts/build-projects.sh "${{ github.event.repository.name }}"
 
       - uses: actions/configure-pages@v5
 

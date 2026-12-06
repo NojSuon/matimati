@@ -1,8 +1,6 @@
 # Checks the projects merged into this repository (buul/, chinamitl/,
 # coniugatio/, epi-olmec/) on every push and pull request that touches them.
-# It only builds and tests: each project is still published from its own
-# repository, so its old deploy workflow, kept in <project>/.github/, does
-# not run here.
+# It only builds and tests; pages.yml publishes them with the site.
 name: Check merged projects
 
 on:
