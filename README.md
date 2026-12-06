@@ -93,3 +93,16 @@ One-time setup: in the repository, **Settings → Pages → Build and deployment
 - **Newsletter:** the RSS feeds are live. Connect them to MailerLite or Buttondown ("RSS to email") and set `[newsletter]` in `site.toml` to show the sign-up form.
 - **Advertising:** needs the site's own domain first (AdSense does not accept `*.github.io`). Then fill `[ads]` in `site.toml`; until then no ad code loads.
 - **Own domain:** change `url` in `site.toml` and set the domain in **Settings → Pages → Custom domain**.
+
+## Other Mati Mati projects in this repository
+
+The site's sister projects now live here too, each in its own folder with its full commit history (`git log -- buul/` shows it):
+
+| Folder | Project | Built with |
+|---|---|---|
+| `buul/` | Buul, the board game, with online play (Firebase) | TypeScript (React, Vite); JavaScript port in a follow-up PR |
+| `chinamitl/` | Chinamitl, a 3D chinampa explorer | JavaScript (three.js, Vite) |
+| `coniugatio/` | Coniugatio, learn indigenous languages and conjugate their verbs | Rust (core, WebAssembly, site generator), JavaScript in the page |
+| `epi-olmec/` | Fonts and an online keyboard for the Epi-Olmec script | Rust (font forge, WebAssembly, site), JavaScript in the page |
+
+Each folder keeps its own README, `Cargo.toml` or `package.json`; build it from inside that folder. Each project is still published from its own repository for now, so the deploy workflows inside `<project>/.github/` do not run here. `.github/workflows/subprojects.yml` builds and tests them on every change.
