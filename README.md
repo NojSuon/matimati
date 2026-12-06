@@ -100,9 +100,9 @@ The site's sister projects now live here too, each in its own folder with its fu
 
 | Folder | Project | Built with |
 |---|---|---|
-| `buul/` | Buul, the board game, with online play (Firebase) | TypeScript (React, Vite); JavaScript port in a follow-up PR |
+| `buul/` | Buul, the board game, with online play (Firebase) | JavaScript (React, Vite) |
 | `chinamitl/` | Chinamitl, a 3D chinampa explorer | JavaScript (three.js, Vite) |
 | `coniugatio/` | Coniugatio, learn indigenous languages and conjugate their verbs | Rust (core, WebAssembly, site generator), JavaScript in the page |
 | `epi-olmec/` | Fonts and an online keyboard for the Epi-Olmec script | Rust (font forge, WebAssembly, site), JavaScript in the page |
 
-Each folder keeps its own README, `Cargo.toml` or `package.json`; build it from inside that folder. Each project is still published from its own repository for now, so the deploy workflows inside `<project>/.github/` do not run here. `.github/workflows/subprojects.yml` builds and tests them on every change.
+Each folder keeps its own README, `Cargo.toml` or `package.json`; build it from inside that folder. They are all published with this site, each under its own address: `/matimati/buul/`, `/matimati/chinamitl/`, `/matimati/coniugatio/` and `/matimati/epi-olmec/`. `scripts/build-projects.sh` builds them into `dist/<project>/` after the main site, and `.github/workflows/subprojects.yml` builds and tests them on every pull request.
