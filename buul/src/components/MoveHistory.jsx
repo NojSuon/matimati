@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Move } from '../game';
 import { useStrings } from '../i18n';
 import { inviteLink } from '../online';
+/** @typedef {import('../game').Move} Move */
 
-interface Props {
-  gameId: string;
-  moves: Move[];
-  // In an online game: its code, for the invite link, and a way to leave it.
-  onlineCode: string | null;
-  onLeave: () => void;
-}
+/**
+ * @typedef {object} Props
+ * @property {string} gameId
+ * @property {Move[]} moves
+ * @property {string | null} onlineCode In an online game: its code, for the invite link, and a way to leave it.
+ * @property {() => void} onLeave
+ */
 
-export default function MoveHistory({ gameId, moves, onlineCode, onLeave }: Props) {
+/** @param {Props} props */
+export default function MoveHistory({ gameId, moves, onlineCode, onLeave }) {
   const t = useStrings();
-  const listRef = useRef<HTMLOListElement>(null);
+  const listRef = useRef(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export default function MoveHistory({ gameId, moves, onlineCode, onLeave }: Prop
   useEffect(() => setCopied(false), [onlineCode]);
 
   const copyInvite = () =>
-    navigator.clipboard?.writeText(inviteLink(onlineCode!)).then(() => setCopied(true), () => {});
+    navigator.clipboard?.writeText(inviteLink(onlineCode)).then(() => setCopied(true), () => {});
 
   return (
     <aside className="sidebar sidebar-right">

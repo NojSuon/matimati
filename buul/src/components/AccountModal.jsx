@@ -6,7 +6,8 @@ import { suggestNickname } from '../nickname';
 import Modal from './Modal';
 import NicknameForm from './NicknameForm';
 
-export default function AccountModal({ onClose, onOpenPrivacy }: { onClose: () => void; onOpenPrivacy: () => void }) {
+/** @param {{ onClose: () => void; onOpenPrivacy: () => void }} props */
+export default function AccountModal({ onClose, onOpenPrivacy }) {
   const t = useStrings().account;
   const account = useAccount();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -70,8 +71,8 @@ export default function AccountModal({ onClose, onOpenPrivacy }: { onClose: () =
                   {MODES.map((m) => (
                     <tr key={m.id}>
                       <td>{m.name}</td>
-                      <td>{account.profile!.stats[m.id].played}</td>
-                      <td>{account.profile!.stats[m.id].won}</td>
+                      <td>{account.profile.stats[m.id].played}</td>
+                      <td>{account.profile.stats[m.id].won}</td>
                     </tr>
                   ))}
                 </tbody>

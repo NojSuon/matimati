@@ -1,19 +1,21 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { useStrings } from '../i18n';
 import { NICKNAME_MAX, nicknameProblem, suggestNickname } from '../nickname';
+/** @typedef {import('react').FormEvent} FormEvent */
 
-interface Props {
-  initial: string;
-  submitLabel: string;
-  busy: boolean;
-  // Offer a dice button that suggests a nickname (used when creating one).
-  suggest?: boolean;
-  onSubmit: (nickname: string) => Promise<void>;
-}
+/**
+ * @typedef {object} Props
+ * @property {string} initial
+ * @property {string} submitLabel
+ * @property {boolean} busy
+ * @property {boolean} [suggest] Offer a dice button that suggests a nickname (used when creating one).
+ * @property {(nickname: string) => Promise<void>} onSubmit
+ */
 
 // A nickname box that explains what's wrong as the player types (too short, odd characters,
 // offensive words) and only lets valid nicknames through.
-export default function NicknameForm({ initial, submitLabel, busy, suggest, onSubmit }: Props) {
+/** @param {Props} props */
+export default function NicknameForm({ initial, submitLabel, busy, suggest, onSubmit }) {
   const t = useStrings().account;
   const [nickname, setNickname] = useState(initial);
   const [saved, setSaved] = useState(false);
@@ -24,7 +26,7 @@ export default function NicknameForm({ initial, submitLabel, busy, suggest, onSu
   const problem = nicknameProblem(trimmed);
   const unchanged = trimmed === initial;
 
-  const submit = async (e: FormEvent) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (problem || busy) return;
     await onSubmit(trimmed);

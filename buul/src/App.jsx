@@ -4,37 +4,51 @@ import {
   movePiece,
   newGame,
   throwDice,
-  type GameState,
-  type Mode,
-  type Opponent,
-  type Player,
 } from './game';
-import { BOTS, chooseMove, randomBot, type Bot } from './bots';
-import { LanguageProvider, stringsFor, type Lang } from './i18n';
-import LeftSidebar, { type Theme } from './components/LeftSidebar';
+import { BOTS, chooseMove, randomBot } from './bots';
+import { LanguageProvider, stringsFor } from './i18n';
+import LeftSidebar, {} from './components/LeftSidebar';
 import MobileBar from './components/MobileBar';
 import DebugInfo from './components/DebugInfo';
-import GameArea, { type BoardNotice, type Seat } from './components/GameArea';
+import GameArea, {} from './components/GameArea';
 import MoveHistory from './components/MoveHistory';
 import InfoModal from './components/InfoModal';
 import AccountModal from './components/AccountModal';
 import PrivacyModal from './components/PrivacyModal';
-import OnlineModal, { type OnlineIntent } from './components/OnlineModal';
+import OnlineModal, {} from './components/OnlineModal';
 import { useAccount } from './account';
-import { PIECE_COLOR_IDS, colorVariables, resolveColors, type PieceColor } from './colors';
+import { PIECE_COLOR_IDS, colorVariables, resolveColors } from './colors';
 import { formatCode, useOnlineGame } from './online';
 import LearnModal from './components/LearnModal';
-import SettingsModal, { type BotChoice, type SoundSetting } from './components/SettingsModal';
-import type { ModalKind } from './components/Modal';
+import SettingsModal, {} from './components/SettingsModal';
 import yourTurnSound from './assets/sounds/message-sent.wav';
 import opponentTurnSound from './assets/sounds/message-receive.wav';
+/** @typedef {import('./game').GameState} GameState */
+/** @typedef {import('./game').Mode} Mode */
+/** @typedef {import('./game').Opponent} Opponent */
+/** @typedef {import('./game').Player} Player */
+/** @typedef {import('./bots').Bot} Bot */
+/** @typedef {import('./i18n').Lang} Lang */
+/** @typedef {import('./components/LeftSidebar').Theme} Theme */
+/** @typedef {import('./components/GameArea').BoardNotice} BoardNotice */
+/** @typedef {import('./components/GameArea').Seat} Seat */
+/** @typedef {import('./components/OnlineModal').OnlineIntent} OnlineIntent */
+/** @typedef {import('./colors').PieceColor} PieceColor */
+/** @typedef {import('./components/SettingsModal').BotChoice} BotChoice */
+/** @typedef {import('./components/SettingsModal').SoundSetting} SoundSetting */
+/** @typedef {import('./components/Modal').ModalKind} ModalKind */
 
-type Action =
-  | { type: 'roll'; dice: boolean[] }
-  | { type: 'move'; pieceId: string }
-  | { type: 'new'; mode: Mode };
+/**
+ * @typedef {| { type: 'roll'; dice: boolean[] }
+ *   | { type: 'move'; pieceId: string }
+ *   | { type: 'new'; mode: Mode }} Action
+ */
 
-function reducer(state: GameState, action: Action): GameState {
+/**
+ * @param {GameState} state
+ * @param {Action} action
+ */
+function reducer(state, action) {
   switch (action.type) {
     case 'roll':
       return applyRoll(state, action.dice);
@@ -76,16 +90,21 @@ function useViewport() {
 }
 
 // A setting remembered in this browser; falls back to the default if storage is unavailable.
-function useStoredSetting<T extends string>(key: string, fallback: T, allowed: readonly T[]) {
-  const [value, setValue] = useState<T>(() => {
+/**
+ * @param {string} key
+ * @param {T} fallback
+ * @param {readonly T[]} allowed
+ */
+function useStoredSetting(key, fallback, allowed) {
+  const [value, setValue] = useState(() => {
     try {
-      const stored = localStorage.getItem(key) as T | null;
+      const stored = localStorage.getItem(key);
       return stored && allowed.includes(stored) ? stored : fallback;
     } catch {
       return fallback;
     }
   });
-  const update = (next: T) => {
+  const update = (next) => {
     setValue(next);
     try {
       localStorage.setItem(key, next);
@@ -93,14 +112,19 @@ function useStoredSetting<T extends string>(key: string, fallback: T, allowed: r
       // Not remembered, but still applied for this visit.
     }
   };
-  return [value, update] as const;
+  return [value, update];
 }
 
-const pickBot = (choice: BotChoice): Bot => BOTS.find((b) => b.id === choice) ?? randomBot();
+const pickBot = (choice) => BOTS.find((b) => b.id === choice) ?? randomBot();
 
 // Plays "message sent" when the turn passes to the person at this screen and "message received"
 // when it passes to their opponent.
-function useTurnSounds(game: GameState, seats: Record<Player, Seat>, enabled: boolean) {
+/**
+ * @param {GameState} game
+ * @param {Record<Player, Seat>} seats
+ * @param {boolean} enabled
+ */
+function useTurnSounds(game, seats, enabled) {
   const sounds = useMemo(() => ({ mine: new Audio(yourTurnSound), theirs: new Audio(opponentTurnSound) }), []);
   const firstRender = useRef(true);
 
@@ -118,21 +142,21 @@ function useTurnSounds(game: GameState, seats: Record<Player, Seat>, enabled: bo
 }
 
 export default function App() {
-  const [lang, setLang] = useStoredSetting<Lang>('buul.lang', 'en', ['en', 'es']);
-  const [botChoice, setBotChoice] = useStoredSetting<BotChoice>('buul.bot', 'random', [
+  const [lang, setLang] = useStoredSetting('buul.lang', 'en', ['en', 'es']);
+  const [botChoice, setBotChoice] = useStoredSetting('buul.bot', 'random', [
     'random',
     ...BOTS.map((b) => b.id),
   ]);
-  const [sound, setSound] = useStoredSetting<SoundSetting>('buul.sound', 'on', ['on', 'off']);
-  const [myColor, setMyColor] = useStoredSetting<PieceColor>('buul.color', 'turquoise', PIECE_COLOR_IDS);
+  const [sound, setSound] = useStoredSetting('buul.sound', 'on', ['on', 'off']);
+  const [myColor, setMyColor] = useStoredSetting('buul.color', 'turquoise', PIECE_COLOR_IDS);
   // Light until the player picks dark.
-  const [theme, setTheme] = useStoredSetting<Theme>('buul.theme', 'light', ['light', 'dark']);
+  const [theme, setTheme] = useStoredSetting('buul.theme', 'light', ['light', 'dark']);
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const [bot, setBot] = useState(() => pickBot(botChoice));
   const [localGame, dispatch] = useReducer(reducer, 'race', newGame);
   const [gameId, setGameId] = useState(makeGameId);
-  const [modal, setModal] = useState<ModalKind | null>(null);
-  const [onlineIntent, setOnlineIntent] = useState<OnlineIntent>({ kind: 'create', mode: 'race' });
+  const [modal, setModal] = useState(null);
+  const [onlineIntent, setOnlineIntent] = useState({ kind: 'create', mode: 'race' });
   const { mobile, scale } = useViewport();
   const [menuOpen, setMenuOpen] = useState(false);
   const t = stringsFor(lang);
@@ -142,14 +166,14 @@ export default function App() {
   const onlineGame = online.game;
   const mySide = online.session?.side ?? null;
   const inOnline = online.session !== null;
-  const opponent: Opponent = inOnline ? 'online' : 'bot';
+  const opponent = inOnline ? 'online' : 'bot';
 
   // While an online game is loading, an empty board stands in for it.
   const placeholder = useMemo(() => newGame('race'), []);
   const game = inOnline ? onlineGame?.state ?? placeholder : localGame;
   const locked = inOnline && onlineGame?.status !== 'playing';
 
-  const seats: Record<Player, Seat> = inOnline
+  const seats = inOnline
     ? {
         A: { kind: mySide === 'A' ? 'me' : 'remote', name: onlineGame?.players.A.nickname },
         B: { kind: mySide === 'B' ? 'me' : 'remote', name: onlineGame?.players.B?.nickname },
@@ -212,36 +236,36 @@ export default function App() {
   }, [inOnline, game, bot]);
 
   // Online, a move is worked out here and saved for both players; against a bot it stays local.
-  const act = (action: Action) => {
+  const act = (action) => {
     if (!inOnline) return dispatch(action);
     if (!onlineGame || onlineGame.status !== 'playing') return;
     const next = reducer(onlineGame.state, action);
     if (next !== onlineGame.state) online.saveState(next).catch(() => {});
   };
 
-  const startBotGame = (mode: Mode) => {
+  const startBotGame = (mode) => {
     if (inOnline) online.leave();
     setBot(pickBot(botChoice));
     setGameId(makeGameId());
     dispatch({ type: 'new', mode });
   };
 
-  const startGame = (nextOpponent: Opponent, mode: Mode) => {
+  const startGame = (nextOpponent, mode) => {
     if (nextOpponent === 'bot') return startBotGame(mode);
     setOnlineIntent({ kind: 'create', mode });
     setModal('online');
   };
 
   // A specific bot takes over the current game right away; "random" applies from the next game.
-  const changeBotChoice = (choice: BotChoice) => {
+  const changeBotChoice = (choice) => {
     setBotChoice(choice);
     if (choice !== 'random') setBot(pickBot(choice));
   };
 
   const closeModal = () => setModal(null);
 
-  const opponentSide: Player | null = mySide ? (mySide === 'A' ? 'B' : 'A') : null;
-  const notice: BoardNotice | null =
+  const opponentSide = mySide ? (mySide === 'A' ? 'B' : 'A') : null;
+  const notice =
     inOnline && onlineGame?.status === 'left' && onlineGame.leftBy !== mySide && opponentSide
       ? {
           title: t.online.left(seats[opponentSide].name ?? t.player(opponentSide)),

@@ -1,20 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import type { GameState, Mode, Player } from './game';
-import type { JoinResult, OnlineGame, OnlinePlayer } from './onlineService';
+/** @typedef {import('./game').GameState} GameState */
+/** @typedef {import('./game').Mode} Mode */
+/** @typedef {import('./game').Player} Player */
+/** @typedef {import('./onlineService').JoinResult} JoinResult */
+/** @typedef {import('./onlineService').OnlineGame} OnlineGame */
+/** @typedef {import('./onlineService').OnlinePlayer} OnlinePlayer */
 
-type Service = typeof import('./onlineService');
+/** @typedef {typeof import('./onlineService')} Service */
 
 // The online game this browser is in. It's remembered across reloads so a player can come back.
-interface Session {
-  code: string;
-  side: Player;
-}
+/**
+ * @typedef {object} Session
+ * @property {string} code
+ * @property {Player} side
+ */
 
-export type OnlineError = 'not-found' | 'full' | 'guests-disabled' | 'connection';
+/** @typedef {'not-found' | 'full' | 'guests-disabled' | 'connection'} OnlineError */
 
 const STORAGE_KEY = 'buul.online';
 
-function loadSession(): Session | null {
+function loadSession() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
   } catch {
@@ -22,7 +27,8 @@ function loadSession(): Session | null {
   }
 }
 
-function storeSession(session: Session | null) {
+/** @param {Session | null} session */
+function storeSession(session) {
   try {
     if (session) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
     else localStorage.removeItem(STORAGE_KEY);
@@ -31,26 +37,28 @@ function storeSession(session: Session | null) {
   }
 }
 
-export function toOnlineError(e: unknown): OnlineError {
-  const code = (e as { code?: string })?.code ?? '';
+/** @param {unknown} e */
+export function toOnlineError(e) {
+  const code = e?.code ?? '';
   if (code === 'auth/admin-restricted-operation' || code === 'auth/operation-not-allowed') return 'guests-disabled';
   return 'connection';
 }
 
-export const formatCode = (code: string) => `${code.slice(0, 3)}-${code.slice(3)}`;
-export const inviteLink = (code: string) =>
+export const formatCode = (code) => `${code.slice(0, 3)}-${code.slice(3)}`;
+export const inviteLink = (code) =>
   `${window.location.origin}${window.location.pathname}?join=${code}`;
 
 // `uid` is the signed-in player (or guest); the game is only watched once it's known.
-export function useOnlineGame(uid: string | null) {
-  const service = useRef<Promise<Service> | null>(null);
-  const [session, setSession] = useState<Session | null>(loadSession);
-  const [game, setGame] = useState<OnlineGame | null>(null);
+/** @param {string | null} uid */
+export function useOnlineGame(uid) {
+  const service = useRef(null);
+  const [session, setSession] = useState(loadSession);
+  const [game, setGame] = useState(null);
   const [connectionError, setConnectionError] = useState(false);
 
   const getService = () => (service.current ??= import('./onlineService'));
 
-  const changeSession = (next: Session | null) => {
+  const changeSession = (next) => {
     storeSession(next);
     setSession(next);
     if (!next) setGame(null);
@@ -89,13 +97,13 @@ export function useOnlineGame(uid: string | null) {
     };
   }, [session?.code, uid]);
 
-  const create = async (mode: Mode, player: OnlinePlayer) => {
+  const create = async (mode, player) => {
     const s = await getService();
     const code = await s.createGame(mode, player);
     changeSession({ code, side: 'A' });
   };
 
-  const join = async (code: string, player: OnlinePlayer): Promise<JoinResult> => {
+  const join = async (code, player) => {
     const s = await getService();
     const result = await s.joinGame(code, player);
     if ('side' in result) changeSession({ code, side: result.side });
@@ -103,7 +111,7 @@ export function useOnlineGame(uid: string | null) {
   };
 
   // Shows the move straight away, then saves it for the other player.
-  const saveState = async (state: GameState) => {
+  const saveState = async (state) => {
     if (!session || !game) return;
     setGame({ ...game, state });
     await (await getService()).saveState(session.code, state);

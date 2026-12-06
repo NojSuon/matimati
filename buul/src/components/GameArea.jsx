@@ -1,41 +1,53 @@
 import { useEffect, useState } from 'react';
-import type { Bot } from '../bots';
-import { COLUMNS, ROWS, canMove, other, previewMove, type GameState, type Player } from '../game';
-import { useStrings, type Strings } from '../i18n';
+import { COLUMNS, ROWS, canMove, other, previewMove } from '../game';
+import { useStrings } from '../i18n';
+/** @typedef {import('../bots').Bot} Bot */
+/** @typedef {import('../game').GameState} GameState */
+/** @typedef {import('../game').Player} Player */
+/** @typedef {import('../i18n').Strings} Strings */
 
 // Who plays each colour: the person at this screen, a bot, or a friend online.
-export interface Seat {
-  kind: 'me' | 'bot' | 'remote';
-  // Shown instead of "Player A/B" when known (a nickname or a bot's name).
-  name?: string;
-  bot?: Bot;
-}
+/**
+ * @typedef {object} Seat
+ * @property {'me' | 'bot' | 'remote'} kind
+ * @property {string} [name] Shown instead of "Player A/B" when known (a nickname or a bot's name).
+ * @property {Bot} [bot]
+ */
 
-const seatName = (t: Strings, seats: Record<Player, Seat>, player: Player) => seats[player].name ?? t.player(player);
+const seatName = (t, seats, player) => seats[player].name ?? t.player(player);
 
 // A message laid over the board, such as "your friend left", with one action.
-export interface BoardNotice {
-  title: string;
-  action: string;
-  onAction: () => void;
-}
+/**
+ * @typedef {object} BoardNotice
+ * @property {string} title
+ * @property {string} action
+ * @property {() => void} onAction
+ */
 
-interface Props {
-  game: GameState;
-  seats: Record<Player, Seat>;
-  // Nothing can be played yet (an online game waiting for the second player).
-  locked: boolean;
-  notice: BoardNotice | null;
-  onRoll: () => void;
-  onMove: (pieceId: string) => void;
-  onPlayAgain: () => void;
-}
+/**
+ * @typedef {object} Props
+ * @property {GameState} game
+ * @property {Record<Player, Seat>} seats
+ * @property {boolean} locked Nothing can be played yet (an online game waiting for the second player).
+ * @property {BoardNotice | null} notice
+ * @property {() => void} onRoll
+ * @property {(pieceId: string) => void} onMove
+ * @property {() => void} onPlayAgain
+ */
 
-// Class suffixes for each side's colour; the colours themselves are CSS variables (see colors.ts).
-const COLOR: Record<Player, string> = { A: 'a', B: 'b' };
+// Class suffixes for each side's colour; the colours themselves are CSS variables (see colors.js).
+const COLOR = { A: 'a', B: 'b' };
 const TARGET_ICON = { move: '', capture: '✕', crown: '♛', base: '↺' };
 
-function statusText(t: Strings, game: GameState, player: Player, seats: Record<Player, Seat>, locked: boolean, selected: boolean): string {
+/**
+ * @param {Strings} t
+ * @param {GameState} game
+ * @param {Player} player
+ * @param {Record<Player, Seat>} seats
+ * @param {boolean} locked
+ * @param {boolean} selected
+ */
+function statusText(t, game, player, seats, locked, selected) {
   const seat = seats[player];
   if (locked) return seat.kind === 'me' ? t.online.waitingStatus : '';
   if (game.winner) {
@@ -49,15 +61,17 @@ function statusText(t: Strings, game: GameState, player: Player, seats: Record<P
   return selected ? t.status.confirm : t.status.pick(game.roll);
 }
 
-interface HeaderProps {
-  game: GameState;
-  player: Player;
-  seats: Record<Player, Seat>;
-  locked: boolean;
-  selected: boolean;
-}
+/**
+ * @typedef {object} HeaderProps
+ * @property {GameState} game
+ * @property {Player} player
+ * @property {Record<Player, Seat>} seats
+ * @property {boolean} locked
+ * @property {boolean} selected
+ */
 
-function PlayerHeader({ game, player, seats, locked, selected }: HeaderProps) {
+/** @param {HeaderProps} props */
+function PlayerHeader({ game, player, seats, locked, selected }) {
   const t = useStrings();
   const seat = seats[player];
   const online = seats.A.kind === 'remote' || seats.B.kind === 'remote';
@@ -75,7 +89,8 @@ function PlayerHeader({ game, player, seats, locked, selected }: HeaderProps) {
 }
 
 // Race mode scores crowned pieces; capture mode scores captured enemy pieces.
-function CrownedBar({ game, player }: { game: GameState; player: Player }) {
+/** @param {{ game: GameState; player: Player }} props */
+function CrownedBar({ game, player }) {
   const t = useStrings();
   const race = game.mode === 'race';
   const count = race ? game.crowned[player] : game.captured[player];
@@ -96,7 +111,8 @@ function CrownedBar({ game, player }: { game: GameState; player: Player }) {
   );
 }
 
-function RollControl({ game, player, playable, onRoll }: { game: GameState; player: Player; playable: boolean; onRoll: () => void }) {
+/** @param {{ game: GameState; player: Player; playable: boolean; onRoll: () => void }} props */
+function RollControl({ game, player, playable, onRoll }) {
   const t = useStrings();
   const enabled = playable && game.turn === player && game.roll === null && !game.winner;
   const dice = game.dice[player] ?? [false, false, false, false];
@@ -118,18 +134,19 @@ function RollControl({ game, player, playable, onRoll }: { game: GameState; play
   );
 }
 
-interface BoardProps {
-  game: GameState;
-  // The person at this screen may move now.
-  playable: boolean;
-  selectedId: string | null;
-  onSelect: (pieceId: string) => void;
-  onMove: (pieceId: string) => void;
-}
+/**
+ * @typedef {object} BoardProps
+ * @property {GameState} game
+ * @property {boolean} playable The person at this screen may move now.
+ * @property {string | null} selectedId
+ * @property {(pieceId: string) => void} onSelect
+ * @property {(pieceId: string) => void} onMove
+ */
 
 // Clicking a movable piece selects it and marks where it would land; clicking the mark (or the
 // piece again) makes the move.
-function Board({ game, playable, selectedId, onSelect, onMove }: BoardProps) {
+/** @param {BoardProps} props */
+function Board({ game, playable, selectedId, onSelect, onMove }) {
   const t = useStrings();
   const selected = selectedId ? game.pieces.find((p) => p.id === selectedId) : undefined;
   const preview = selected ? previewMove(game, selected.id) : null;
@@ -184,12 +201,13 @@ function Board({ game, playable, selectedId, onSelect, onMove }: BoardProps) {
   );
 }
 
-function VictoryBanner({ game, seats, onPlayAgain, onDismiss }: { game: GameState; seats: Record<Player, Seat>; onPlayAgain: () => void; onDismiss: () => void }) {
+/** @param {{ game: GameState; seats: Record<Player, Seat>; onPlayAgain: () => void; onDismiss: () => void }} props */
+function VictoryBanner({ game, seats, onPlayAgain, onDismiss }) {
   const t = useStrings();
   const winner = game.winner;
   if (!winner) return null;
 
-  let title: string;
+  let title;
   let subtitle = winner === 'draw' ? '' : t.result[game.mode];
   if (winner === 'draw') title = t.status.draw;
   else if (seats[winner].kind === 'me') title = t.status.victory;
@@ -218,7 +236,8 @@ function VictoryBanner({ game, seats, onPlayAgain, onDismiss }: { game: GameStat
   );
 }
 
-function NoticeBanner({ notice }: { notice: BoardNotice }) {
+/** @param {{ notice: BoardNotice }} props */
+function NoticeBanner({ notice }) {
   return (
     <div className="victory-overlay" role="alertdialog" aria-labelledby="notice-title">
       <div className="victory-card notice-card">
@@ -234,9 +253,10 @@ function NoticeBanner({ notice }: { notice: BoardNotice }) {
 }
 
 // Briefly announces a rescue or a truce after the move that caused it.
-function EventBanner({ game }: { game: GameState }) {
+/** @param {{ game: GameState }} props */
+function EventBanner({ game }) {
   const t = useStrings();
-  const [shown, setShown] = useState<{ kind: 'rescue' | 'truce'; key: number } | null>(null);
+  const [shown, setShown] = useState(null);
 
   useEffect(() => {
     if (game.event) setShown({ kind: game.event, key: game.moves.length });
@@ -256,22 +276,23 @@ function EventBanner({ game }: { game: GameState }) {
   );
 }
 
-export default function GameArea({ game, seats, locked, notice, onRoll, onMove, onPlayAgain }: Props) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+/** @param {Props} props */
+export default function GameArea({ game, seats, locked, notice, onRoll, onMove, onPlayAgain }) {
+  const [selectedId, setSelectedId] = useState(null);
   const [victoryDismissed, setVictoryDismissed] = useState(false);
 
   // A selection only lasts for the roll it was made with.
   useEffect(() => setSelectedId(null), [game.turn, game.roll, game.moves.length]);
   useEffect(() => setVictoryDismissed(false), [game.winner]);
 
-  const move = (pieceId: string) => {
+  const move = (pieceId) => {
     setSelectedId(null);
     onMove(pieceId);
   };
 
   // Only the person at this screen plays, on their own turn.
-  const playable = (player: Player) => !locked && !notice && seats[player].kind === 'me';
-  const header = (player: Player) => (
+  const playable = (player) => !locked && !notice && seats[player].kind === 'me';
+  const header = (player) => (
     <PlayerHeader game={game} player={player} seats={seats} locked={locked} selected={selectedId !== null} />
   );
 

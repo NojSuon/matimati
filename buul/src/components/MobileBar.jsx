@@ -1,15 +1,18 @@
 import { useStrings } from '../i18n';
-import { ThemeButton, type Theme } from './LeftSidebar';
+import { ThemeButton } from './LeftSidebar';
+/** @typedef {import('./LeftSidebar').Theme} Theme */
 
-interface Props {
-  onMenu: () => void;
-  theme: Theme;
-  onToggleTheme: () => void;
-}
+/**
+ * @typedef {object} Props
+ * @property {() => void} onMenu
+ * @property {Theme} theme
+ * @property {() => void} onToggleTheme
+ */
 
 // The phone layout's top bar: the game's name, the dark mode switch and a button that opens the
 // menu drawer.
-export default function MobileBar({ onMenu, theme, onToggleTheme }: Props) {
+/** @param {Props} props */
+export default function MobileBar({ onMenu, theme, onToggleTheme }) {
   const t = useStrings();
   return (
     <header className="mobile-bar">

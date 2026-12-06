@@ -2,7 +2,8 @@ import { useStrings } from '../i18n';
 import Modal from './Modal';
 import matiMatiLogo from '../assets/mati-mati-logo.png';
 
-export default function InfoModal({ onClose, onOpenPrivacy }: { onClose: () => void; onOpenPrivacy: () => void }) {
+/** @param {{ onClose: () => void; onOpenPrivacy: () => void }} props */
+export default function InfoModal({ onClose, onOpenPrivacy }) {
   const t = useStrings();
 
   return (

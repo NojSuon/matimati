@@ -1,23 +1,27 @@
 import { BOTS } from '../bots';
-import { PIECE_COLORS, type PieceColor } from '../colors';
-import { LANGUAGES, useStrings, type Lang } from '../i18n';
+import { PIECE_COLORS } from '../colors';
+import { LANGUAGES, useStrings } from '../i18n';
 import Modal from './Modal';
+/** @typedef {import('../colors').PieceColor} PieceColor */
+/** @typedef {import('../i18n').Lang} Lang */
 
-export type BotChoice = 'random' | string;
-export type SoundSetting = 'on' | 'off';
+/** @typedef {'random' | string} BotChoice */
+/** @typedef {'on' | 'off'} SoundSetting */
 
-interface Props {
-  lang: Lang;
-  botChoice: BotChoice;
-  sound: SoundSetting;
-  color: PieceColor;
-  onLangChange: (lang: Lang) => void;
-  onColorChange: (color: PieceColor) => void;
-  onBotChoiceChange: (choice: BotChoice) => void;
-  onSoundChange: (sound: SoundSetting) => void;
-  onClose: () => void;
-}
+/**
+ * @typedef {object} Props
+ * @property {Lang} lang
+ * @property {BotChoice} botChoice
+ * @property {SoundSetting} sound
+ * @property {PieceColor} color
+ * @property {(lang: Lang) => void} onLangChange
+ * @property {(color: PieceColor) => void} onColorChange
+ * @property {(choice: BotChoice) => void} onBotChoiceChange
+ * @property {(sound: SoundSetting) => void} onSoundChange
+ * @property {() => void} onClose
+ */
 
+/** @param {Props} props */
 export default function SettingsModal({
   lang,
   botChoice,
@@ -28,9 +32,9 @@ export default function SettingsModal({
   onBotChoiceChange,
   onSoundChange,
   onClose,
-}: Props) {
+}) {
   const t = useStrings();
-  const soundOptions: { id: SoundSetting; label: string }[] = [
+  const soundOptions = [
     { id: 'on', label: t.settingsPanel.soundOn },
     { id: 'off', label: t.settingsPanel.soundOff },
   ];

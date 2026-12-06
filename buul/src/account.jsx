@@ -1,39 +1,40 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Mode } from './game';
-import type { Profile } from './accountService';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+/** @typedef {import('react').ReactNode} ReactNode */
+/** @typedef {import('./game').Mode} Mode */
+/** @typedef {import('./accountService').Profile} Profile */
 
-type Service = typeof import('./accountService');
+/** @typedef {typeof import('./accountService')} Service */
 
 // needsNickname: signed in for the first time, and no profile until a nickname is chosen.
 // guest: signed in anonymously to play online, with no account or profile.
-export type AccountStatus = 'loading' | 'signedOut' | 'guest' | 'needsNickname' | 'signedIn';
+/** @typedef {'loading' | 'signedOut' | 'guest' | 'needsNickname' | 'signedIn'} AccountStatus */
 
 // Firebase error codes worth explaining to the player; anything else shows a general message.
-export type AccountError = 'unauthorized-domain' | 'popup-blocked' | 'network' | 'other';
+/** @typedef {'unauthorized-domain' | 'popup-blocked' | 'network' | 'other'} AccountError */
 
-interface Account {
-  status: AccountStatus;
-  uid: string | null;
-  profile: Profile | null;
-  error: AccountError | null;
-  // The raw Firebase error code, shown in small print to help troubleshooting.
-  errorCode: string | null;
-  busy: boolean;
-  signIn: () => Promise<void>;
-  // Signs in anonymously if nobody is signed in and returns the player's id; throws on failure.
-  signInAsGuest: () => Promise<string>;
-  reloadProfile: () => Promise<void>;
-  createProfile: (nickname: string) => Promise<void>;
-  signOut: () => Promise<void>;
-  rename: (nickname: string) => Promise<void>;
-  deleteAccount: () => Promise<void>;
-  recordGame: (mode: Mode, won: boolean) => void;
-}
+/**
+ * @typedef {object} Account
+ * @property {AccountStatus} status
+ * @property {string | null} uid
+ * @property {Profile | null} profile
+ * @property {AccountError | null} error
+ * @property {string | null} errorCode The raw Firebase error code, shown in small print to help troubleshooting.
+ * @property {boolean} busy
+ * @property {() => Promise<void>} signIn
+ * @property {() => Promise<string>} signInAsGuest Signs in anonymously if nobody is signed in and returns the player's id; throws on failure.
+ * @property {() => Promise<void>} reloadProfile
+ * @property {(nickname: string) => Promise<void>} createProfile
+ * @property {() => Promise<void>} signOut
+ * @property {(nickname: string) => Promise<void>} rename
+ * @property {() => Promise<void>} deleteAccount
+ * @property {(mode: Mode, won: boolean) => void} recordGame
+ */
 
-const AccountContext = createContext<Account | null>(null);
+const AccountContext = createContext(null);
 
-function toAccountError(e: unknown): AccountError | null {
-  const code = (e as { code?: string })?.code ?? '';
+/** @param {unknown} e */
+function toAccountError(e) {
+  const code = e?.code ?? '';
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return null;
   if (code === 'auth/unauthorized-domain') return 'unauthorized-domain';
   if (code === 'auth/popup-blocked') return 'popup-blocked';
@@ -41,19 +42,20 @@ function toAccountError(e: unknown): AccountError | null {
   return 'other';
 }
 
-export function AccountProvider({ children }: { children: ReactNode }) {
-  const service = useRef<Promise<Service> | null>(null);
-  const [status, setStatus] = useState<AccountStatus>('loading');
-  const [uid, setUid] = useState<string | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [error, setError] = useState<AccountError | null>(null);
-  const [errorCode, setErrorCode] = useState<string | null>(null);
+/** @param {{ children: ReactNode }} props */
+export function AccountProvider({ children }) {
+  const service = useRef(null);
+  const [status, setStatus] = useState('loading');
+  const [uid, setUid] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [error, setError] = useState(null);
+  const [errorCode, setErrorCode] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  const fail = (e: unknown) => {
+  const fail = (e) => {
     console.error('Account error', e);
     setError(toAccountError(e));
-    setErrorCode((e as { code?: string })?.code ?? String(e));
+    setErrorCode(e?.code ?? String(e));
   };
 
   // Load Firebase in the background once the game is on screen, then follow the sign-in state.
@@ -87,12 +89,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Runs an account action, showing it as busy and keeping any error for the Account popup.
-  const run = useCallback(async (action: (s: Service) => Promise<void>) => {
+  const run = useCallback(async (action) => {
     setBusy(true);
     setError(null);
     setErrorCode(null);
     try {
-      await action(await service.current!);
+      await action(await service.current);
     } catch (e) {
       if (toAccountError(e)) fail(e);
     } finally {
@@ -100,7 +102,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const account: Account = {
+  const account = {
     status,
     uid,
     profile,
@@ -108,22 +110,22 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     errorCode,
     busy,
     signIn: () => run((s) => s.signInWithGoogle()),
-    signInAsGuest: async () => (await service.current!).signInAsGuest(),
+    signInAsGuest: async () => (await service.current).signInAsGuest(),
     reloadProfile: () =>
       run(async (s) => {
-        const loaded = await s.loadProfile(uid!);
+        const loaded = await s.loadProfile(uid);
         setProfile(loaded);
         setStatus(loaded ? 'signedIn' : 'needsNickname');
       }),
     createProfile: (nickname) =>
       run(async (s) => {
-        setProfile(await s.createProfile(uid!, nickname));
+        setProfile(await s.createProfile(uid, nickname));
         setStatus('signedIn');
       }),
     signOut: () => run((s) => s.signOutUser()),
     rename: (nickname) =>
       run(async (s) => {
-        await s.saveNickname(uid!, nickname);
+        await s.saveNickname(uid, nickname);
         setProfile((p) => (p ? { ...p, nickname } : p));
       }),
     deleteAccount: () => run((s) => s.deleteAccount()),
@@ -144,5 +146,5 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 }
 
 export function useAccount() {
-  return useContext(AccountContext)!;
+  return useContext(AccountContext);
 }

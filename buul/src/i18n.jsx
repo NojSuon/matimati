@@ -1,10 +1,12 @@
-import { createContext, useContext, type ReactNode } from 'react';
-import type { Mode, Player } from './game';
-import type { Personality } from './bots';
+import { createContext, useContext } from 'react';
+/** @typedef {import('react').ReactNode} ReactNode */
+/** @typedef {import('./game').Mode} Mode */
+/** @typedef {import('./game').Player} Player */
+/** @typedef {import('./bots').Personality} Personality */
 
-export type Lang = 'en' | 'es';
+/** @typedef {'en' | 'es'} Lang */
 
-export const LANGUAGES: { id: Lang; label: string }[] = [
+export const LANGUAGES = [
   { id: 'en', label: 'English' },
   { id: 'es', label: 'Español' },
 ];
@@ -27,8 +29,8 @@ const en = {
   modeBlurbs: {
     race: 'Maize race: run against your opponent to claim the crown on your troops',
     capture: 'Capture mode: fight against your enemies and capture their armies',
-  } as Record<Mode, string>,
-  player: (player: Player) => `Player ${player}`,
+  },
+  player: (player) => `Player ${player}`,
   roll: 'Roll',
   crownedPieces: 'Crowned pieces',
   capturedPieces: 'Captured pieces',
@@ -39,7 +41,7 @@ const en = {
     waiting: 'Waiting for other player',
     thinking: 'Thinking…',
     yourTurn: 'Your turn – please roll!',
-    pick: (n: number) => `You rolled ${n}: pick a piece`,
+    pick: (n) => `You rolled ${n}: pick a piece`,
     confirm: 'Click the marked spot to move',
   },
   target: {
@@ -54,18 +56,18 @@ const en = {
     rescue: 'Rescue! The captured piece returns to base',
     truce: 'Truce! The pieces of the exchange return to base',
   },
-  wins: (name: string) => `${name} wins!`,
+  wins: (name) => `${name} wins!`,
   result: {
     race: 'All five pieces crowned',
     capture: 'All five enemy pieces captured',
-  } as Record<Mode, string>,
+  },
   playAgain: 'Play again',
   viewBoard: 'View board',
   online: {
-    createTitle: (mode: string) => `Play ${mode} online`,
+    createTitle: (mode) => `Play ${mode} online`,
     joinTitle: 'Join a friend’s game',
     waitingTitle: 'Invite your friend',
-    playingAs: (name: string) => `You’ll play as ${name}.`,
+    playingAs: (name) => `You’ll play as ${name}.`,
     guestIntro: 'Choose a nickname for this game, or sign in to use your account.',
     orSignIn: 'Sign in with Google instead',
     needsNickname: 'Create your nickname in Account first.',
@@ -91,9 +93,9 @@ const en = {
       connection: 'Couldn’t connect. Check your internet and try again.',
     },
     you: 'You',
-    opponentTurn: (name: string) => `${name} is playing…`,
+    opponentTurn: (name) => `${name} is playing…`,
     waitingStatus: 'Waiting for your friend to join…',
-    left: (name: string) => `${name} left the game`,
+    left: (name) => `${name} left the game`,
     backToBots: 'Play against a bot',
     leave: 'Leave game',
   },
@@ -105,12 +107,12 @@ const en = {
     aggressive: 'Aggressive',
     defensive: 'Defensive',
     moderate: 'Moderate',
-  } as Record<Personality, string>,
+  },
   personalityHint: {
     aggressive: 'Hunts for captures and charges ahead.',
     defensive: 'Keeps its pieces out of danger.',
     moderate: 'Balances attack and safety.',
-  } as Record<Personality, string>,
+  },
   settingsPanel: {
     title: 'Settings',
     language: 'Language',
@@ -338,9 +340,9 @@ const en = {
   },
 };
 
-export type Strings = typeof en;
+/** @typedef {typeof en} Strings */
 
-const es: Strings = {
+const es = {
   subtitle: 'El juego de mesa maya',
   menu: 'Menú',
   nav: {
@@ -359,7 +361,7 @@ const es: Strings = {
     race: 'Carrera del maíz: corre contra tu oponente para coronar a tus tropas',
     capture: 'Modo captura: lucha contra tus enemigos y captura sus ejércitos',
   },
-  player: (player: Player) => `Jugador ${player}`,
+  player: (player) => `Jugador ${player}`,
   roll: 'Lanzar',
   crownedPieces: 'Piezas coronadas',
   capturedPieces: 'Piezas capturadas',
@@ -370,7 +372,7 @@ const es: Strings = {
     waiting: 'Esperando al otro jugador',
     thinking: 'Pensando…',
     yourTurn: 'Tu turno: ¡lanza los dados!',
-    pick: (n: number) => `Sacaste ${n}: elige una pieza`,
+    pick: (n) => `Sacaste ${n}: elige una pieza`,
     confirm: 'Pulsa la casilla marcada para mover',
   },
   target: {
@@ -385,7 +387,7 @@ const es: Strings = {
     rescue: '¡Rescate! La pieza capturada vuelve a la base',
     truce: '¡Tregua! Las piezas del intercambio vuelven a la base',
   },
-  wins: (name: string) => `¡Gana ${name}!`,
+  wins: (name) => `¡Gana ${name}!`,
   result: {
     race: 'Las cinco piezas coronadas',
     capture: 'Las cinco piezas enemigas capturadas',
@@ -393,10 +395,10 @@ const es: Strings = {
   playAgain: 'Jugar de nuevo',
   viewBoard: 'Ver el tablero',
   online: {
-    createTitle: (mode: string) => `Jugar ${mode} en línea`,
+    createTitle: (mode) => `Jugar ${mode} en línea`,
     joinTitle: 'Unirse a la partida de un amigo',
     waitingTitle: 'Invita a tu amigo',
-    playingAs: (name: string) => `Jugarás como ${name}.`,
+    playingAs: (name) => `Jugarás como ${name}.`,
     guestIntro: 'Elige un apodo para esta partida, o inicia sesión para usar tu cuenta.',
     orSignIn: 'Mejor iniciar sesión con Google',
     needsNickname: 'Primero crea tu apodo en Cuenta.',
@@ -422,9 +424,9 @@ const es: Strings = {
       connection: 'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.',
     },
     you: 'Tú',
-    opponentTurn: (name: string) => `${name} está jugando…`,
+    opponentTurn: (name) => `${name} está jugando…`,
     waitingStatus: 'Esperando a que tu amigo se una…',
-    left: (name: string) => `${name} salió de la partida`,
+    left: (name) => `${name} salió de la partida`,
     backToBots: 'Jugar contra un bot',
     leave: 'Salir de la partida',
   },
@@ -671,14 +673,15 @@ const es: Strings = {
   },
 };
 
-const STRINGS: Record<Lang, Strings> = { en, es };
+const STRINGS = { en, es };
 
 // For code above the LanguageProvider; components use useStrings().
-export const stringsFor = (lang: Lang) => STRINGS[lang];
+export const stringsFor = (lang) => STRINGS[lang];
 
-const LanguageContext = createContext<Strings>(en);
+const LanguageContext = createContext(en);
 
-export function LanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+/** @param {{ lang: Lang; children: ReactNode }} props */
+export function LanguageProvider({ lang, children }) {
   return <LanguageContext.Provider value={STRINGS[lang]}>{children}</LanguageContext.Provider>;
 }
 

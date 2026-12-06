@@ -1,13 +1,15 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useStrings } from '../i18n';
 import Modal from './Modal';
 import MiniBoard from './MiniBoard';
+/** @typedef {import('react').ReactNode} ReactNode */
 
-const TAB_IDS = ['history', 'basics', 'race', 'capture'] as const;
+const TAB_IDS = ['history', 'basics', 'race', 'capture'];
 
-type TabId = (typeof TAB_IDS)[number];
+/** @typedef {(typeof TAB_IDS)[number]} TabId */
 
-function Figure({ caption, children }: { caption: ReactNode; children: ReactNode }) {
+/** @param {{ caption: ReactNode; children: ReactNode }} props */
+function Figure({ caption, children }) {
   return (
     <figure className="learn-figure">
       {children}
@@ -16,7 +18,8 @@ function Figure({ caption, children }: { caption: ReactNode; children: ReactNode
   );
 }
 
-function DiceExample({ marked, value }: { marked: number; value: number }) {
+/** @param {{ marked: number; value: number }} props */
+function DiceExample({ marked, value }) {
   return (
     <div className="dice-example">
       {Array.from({ length: 4 }, (_, i) => (
@@ -41,8 +44,8 @@ function BasicsTab() {
         <MiniBoard
           rows={5}
           pieces={[0, 1, 2, 3, 4].flatMap((row) => [
-            { player: 'A' as const, col: 0, row },
-            { player: 'B' as const, col: 10, row },
+            { player: 'A', col: 0, row },
+            { player: 'B', col: 10, row },
           ])}
         />
       </Figure>
@@ -168,16 +171,17 @@ function CaptureTab() {
   );
 }
 
-const CONTENT: Record<TabId, () => ReactNode> = {
+const CONTENT = {
   history: HistoryTab,
   basics: BasicsTab,
   race: RaceTab,
   capture: CaptureTab,
 };
 
-export default function LearnModal({ onClose }: { onClose: () => void }) {
+/** @param {{ onClose: () => void }} props */
+export default function LearnModal({ onClose }) {
   const t = useStrings().learn;
-  const [tab, setTab] = useState<TabId>('history');
+  const [tab, setTab] = useState('history');
   const Content = CONTENT[tab];
 
   return (

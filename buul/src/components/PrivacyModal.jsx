@@ -1,7 +1,8 @@
 import { useStrings } from '../i18n';
 import Modal from './Modal';
 
-export default function PrivacyModal({ onClose }: { onClose: () => void }) {
+/** @param {{ onClose: () => void }} props */
+export default function PrivacyModal({ onClose }) {
   const t = useStrings().privacy;
   return (
     <Modal title={t.title} onClose={onClose} className="modal-learn">
