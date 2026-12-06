@@ -71,7 +71,7 @@ image_alt = "Publicación de Mati Mati en Instagram"
 video = "Video"
 carousel = "Carrusel"
 title = "Síguenos en Instagram"
-lead = "Lo último de @matidemati, actualizado cada día."
+lead = "Lo último de @matidemati."
 follow = "Ver @{handle} en Instagram"
 empty = "Aquí aparecerán nuestras publicaciones de Instagram. Mientras, visítanos en @matidemati."
 

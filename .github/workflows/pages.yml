@@ -1,10 +1,5 @@
 # Builds the site (Rust → static files) and publishes it to GitHub Pages on
-# every push to main, and every 3 hours so new Instagram posts appear on their
-# own. (GitHub can delay scheduled runs by hours, so a single daily run could
-# miss a whole day; an off-hour minute is delayed less than :00.)
-#
-# Instagram: add the repository secret INSTAGRAM_TOKEN (Settings → Secrets and
-# variables → Actions). Without it, the home page uses content/instagram.toml.
+# every push to main.
 #
 # One-time setup in the repo: Settings → Pages → Build and deployment →
 # Source: "GitHub Actions".
@@ -14,8 +9,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "17 */3 * * *" # every 3 hours, at minute 17 (UTC)
 
 permissions:
   contents: read
@@ -42,10 +35,6 @@ jobs:
       - name: Build site
         # Pages serves the site from /<repo-name>/
         run: cargo run --release -- --base "${{ github.event.repository.name }}"
-        env:
-          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
-          # Only for "EAA…" tokens, if the account isn't found by its handle.
-          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
 
       - uses: actions/configure-pages@v5
 
