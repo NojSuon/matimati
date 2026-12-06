@@ -83,6 +83,7 @@ const I18N = {
     estelaDesc: "Verticales gruesas y horizontales finas con remate, como una Song (宋体).",
     home: "Inicio",
     keyboard: "Teclado",
+    mainSite: "Volver a Mati Mati",
     fonts: "Tipografías",
     script: "Escritura",
     donate: "Dónanos",
@@ -181,6 +182,7 @@ const I18N = {
     estelaDesc: "Thick verticals, thin horizontals and small serifs, like a Song face (宋体).",
     home: "Home",
     keyboard: "Keyboard",
+    mainSite: "Back to Mati Mati",
     fonts: "Fonts",
     script: "Script",
     donate: "Donate",
@@ -229,13 +231,17 @@ const MOON = `<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill
 const SUN = `<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>`;
 const DONATE_URL = "https://ko-fi.com/suondilut";
 
+// The main Mati Mati site, one folder up (nojsuon.github.io/matimati/).
+const mainSite = () => (LANG === "en" ? "../en/" : "../");
+
 function renderChrome() {
   const dark = document.documentElement.dataset.theme === "dark";
   document.querySelector("[data-site-header]").innerHTML = `
     <div class="wrap">
-      <a class="brand" href="./">${LOGO_SVG}<span>Mati Mati</span></a>
+      <a class="brand" href="${mainSite()}" title="${T("mainSite")}">${LOGO_SVG}<span>Mati Mati</span></a>
       <div class="header-end">
         <nav class="site-nav" aria-label="Principal"><ul>
+          <li><a href="${mainSite()}"><span aria-hidden="true">← </span>Mati Mati</a></li>
           <li><a href="#teclado">${T("keyboard")}</a></li>
           <li><a href="#tipografias">${T("fonts")}</a></li>
           <li><a href="#escritura">${T("script")}</a></li>
@@ -247,7 +253,7 @@ function renderChrome() {
     </div>`;
   document.querySelector("[data-site-footer]").innerHTML = `
     <div class="wrap">
-      <a class="brand" href="./">${LOGO_SVG}<span>Mati Mati</span></a>
+      <a class="brand" href="${mainSite()}" title="${T("mainSite")}">${LOGO_SVG}<span>Mati Mati</span></a>
       <p>${T("footer")}<br>${T("follow")} <a href="https://www.instagram.com/matidemati" rel="noopener">@matidemati</a>.</p>
       <a class="donate donate--footer" href="${DONATE_URL}" target="_blank" rel="noopener">${T("donate")}</a>
     </div>`;

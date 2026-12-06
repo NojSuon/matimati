@@ -887,6 +887,8 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach((n) => (n.textContent = get(n.dataset.i18n)));
   document.querySelectorAll('[data-i18n-title]').forEach((n) => (n.title = get(n.dataset.i18nTitle)));
   document.querySelectorAll('[data-i18n-aria]').forEach((n) => n.setAttribute('aria-label', get(n.dataset.i18nAria)));
+  // The main Mati Mati site, one folder up, in the same language.
+  document.querySelectorAll('[data-main-site]').forEach((n) => (n.href = state.lang === 'es' ? '../' : `../${state.lang}/`));
   langsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   renderLegend();
   if (state.selected) renderInfo(state.selected);

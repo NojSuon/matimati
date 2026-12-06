@@ -13,6 +13,8 @@ export const LANGUAGES = [
 
 const en = {
   subtitle: 'The Mayan board game',
+  // The main Mati Mati site, one folder up (nojsuon.github.io/matimati/en/).
+  mainSite: { label: 'Back to Mati Mati', href: '../en/' },
   menu: 'Menu',
   nav: {
     playOnline: 'Play online',
@@ -344,6 +346,7 @@ const en = {
 
 const es = {
   subtitle: 'El juego de mesa maya',
+  mainSite: { label: 'Volver a Mati Mati', href: '../' },
   menu: 'Menú',
   nav: {
     playOnline: 'Jugar en línea',
