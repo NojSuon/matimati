@@ -136,6 +136,32 @@ description = "以 3D 方式逐层探索一块奇南帕（湖上园田），看�
 button = "探索奇南帕"
 
 [[projects]]
+id = "epi-olmec"
+image = "img/proyectos/epi-olmec.svg"
+url = "https://nojsun.github.io/matimati/epi-olmec/?lang=es"
+tool = true
+
+[projects.text.es]
+name = "Epi-Olmec"
+tag = "Escritura"
+description = "Teclea en letras latinas y mira cómo cada sílaba se vuelve un signo epi-olmeca. Elige un estilo, cambia el color, descarga tu texto como PNG o las tipografías."
+button = "Escribe en epi-olmeca"
+
+[projects.text.en]
+name = "Epi-Olmec"
+tag = "Writing"
+description = "Type in Latin letters and watch each syllable become an Epi-Olmec sign. Pick a style, change the color, and download your text as a PNG or get the fonts."
+button = "Write in Epi-Olmec"
+url = "https://nojsun.github.io/matimati/epi-olmec/?lang=en"
+
+[projects.text.zh]
+name = "Epi-Olmec"
+tag = "文字"
+description = "用拉丁字母输入，看每个音节变成一个后奥尔梅克文字符号。选择风格、更改颜色，并将文字下载为 PNG 或下载字体。提供英语和西班牙语界面。"
+button = "用后奥尔梅克文字书写"
+url = "https://nojsun.github.io/matimati/epi-olmec/?lang=en"
+
+[[projects]]
 id = "instagram"
 image = "img/proyectos/instagram.svg"
 url = "https://www.instagram.com/matidemati/"
