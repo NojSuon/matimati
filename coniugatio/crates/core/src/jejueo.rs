@@ -35,7 +35,13 @@
 use serde::{Deserialize, Serialize};
 
 use crate::conjugate::{Error, Options, Person, Result as Conjugated, Row, Table};
+use crate::hangeul;
 use crate::spanish;
+
+/// A form in Hangeul; the romanization if it can't be spelled.
+fn in_hangeul(form: &str) -> String {
+    hangeul::to_hangeul(form).unwrap_or_else(|| form.to_string())
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -388,8 +394,10 @@ impl Conjugation {
                                 es_plural: second
                                     .as_ref()
                                     .and_then(|_| gloss(tense.es_2.as_ref(), tense.person_2, tense.negative)),
-                                singular: first.unwrap_or_default(),
-                                plural: second,
+                                singular_romanized: first.as_deref().and_then(hangeul::mccune_reischauer),
+                                plural_romanized: second.as_deref().and_then(hangeul::mccune_reischauer),
+                                singular: first.map(|f| in_hangeul(&f)).unwrap_or_default(),
+                                plural: second.map(|f| in_hangeul(&f)),
                             }
                         })
                         .collect(),
@@ -397,12 +405,16 @@ impl Conjugation {
             })
             .collect();
 
+        let root_form = entry.map(|e| e.entry.clone()).unwrap_or_else(|| format!("{root}-da"));
         Ok(Conjugated {
-            root: entry.map(|e| e.entry.clone()).unwrap_or_else(|| format!("{root}-da")),
+            root_display: hangeul::to_hangeul(&root_form),
+            root_romanized: hangeul::mccune_reischauer(&root_form),
+            root: root_form,
             known: entry.is_some(),
             meaning: entry.map(|e| e.meaning.clone()).or_else(|| opts.es().map(str::to_string)),
             note: entry.and_then(|e| e.note.clone()),
             tables,
+            ..Default::default()
         })
     }
 }
@@ -546,6 +558,19 @@ mod tests {
         assert!(c.conjugate("meog").unwrap().known);
         assert!(c.conjugate("meogda").unwrap().known);
         let r = c.conjugate("menggeul-da").unwrap();
-        assert_eq!(r.tables.iter().find(|t| t.id == "perfective").unwrap().rows[0].singular, "menggeul-as-jeo");
+        let row = &r.tables.iter().find(|t| t.id == "perfective").unwrap().rows[0];
+        assert_eq!(row.singular, "멩글앗저");
+        assert_eq!(row.singular_romanized.as_deref(), Some("menggŭratchŏ"));
+        assert_eq!(r.root_display.as_deref(), Some("멩글다"));
+        // Every form of every verb in the dictionary can be spelled.
+        for e in &c.lexicon {
+            for t in &c.conjugate(&e.entry).unwrap().tables {
+                for row in &t.rows {
+                    for f in [Some(&row.singular), row.plural.as_ref()].into_iter().flatten().filter(|f| !f.is_empty()) {
+                        assert!(!f.chars().any(|ch| ch.is_ascii_lowercase()), "{} {}: {f}", e.entry, t.id);
+                    }
+                }
+            }
+        }
     }
 }

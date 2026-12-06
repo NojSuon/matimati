@@ -78,7 +78,10 @@ export function setLangCode(code) {
 }
 
 export function langWord(text, tag = "span", extra = "") {
-  const html = escapeHtml(String(text).normalize("NFC")).replace(
+  // Old Hangeul (Jejueo ᄒᆞ, 어ᇝ) is written letter by letter, and NFC would
+  // fuse its first letters into a modern syllable and split it apart.
+  const str = String(text);
+  const html = escapeHtml(/[\u1100-\u11FF]/.test(str) ? str : str.normalize("NFC")).replace(
     /(\p{L})̱/gu,
     '<span class="lb">$1<span class="lb-mark">̱</span></span>'
   );

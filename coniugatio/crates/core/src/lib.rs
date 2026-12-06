@@ -22,6 +22,7 @@ pub mod spanish;
 pub mod timucua;
 pub mod guarani;
 pub mod haida;
+pub mod hangeul;
 pub mod wayuu;
 pub mod wixarika;
 pub mod yucatec;

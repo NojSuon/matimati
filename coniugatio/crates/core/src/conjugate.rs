@@ -119,7 +119,7 @@ impl Options {
     }
 }
 
-#[derive(Debug, Serialize, PartialEq)]
+#[derive(Debug, Default, Serialize, PartialEq)]
 pub struct Row {
     pub person: String,
     pub clitic: String,
@@ -128,6 +128,12 @@ pub struct Row {
     /// Spanish equivalents, when the verb's meaning is known.
     pub es_singular: Option<String>,
     pub es_plural: Option<String>,
+    /// A romanization shown under each form, for languages written in
+    /// another script (Jejueo: McCune–Reischauer under the Hangeul).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub singular_romanized: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plural_romanized: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -139,9 +145,15 @@ pub struct Table {
     pub rows: Vec<Row>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Default, Serialize)]
 pub struct Result {
     pub root: String,
+    /// The root as shown, when it isn't `root` (Jejueo: in Hangeul). `root`
+    /// stays what the conjugator reads back from the address.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub root_display: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub root_romanized: Option<String>,
     /// The verb is in the lexicon (forms checked against the dictionary).
     pub known: bool,
     pub meaning: Option<String>,
@@ -292,6 +304,7 @@ impl Conjugation {
                             plural: person
                                 .has_plural
                                 .then(|| format!("{clitic} {}", otomi::plural(&stem))),
+                            ..Default::default()
                         })
                     })
                     .collect(),
@@ -306,6 +319,7 @@ impl Conjugation {
             note: entry.and_then(|e| e.note.clone()),
             root,
             tables,
+            ..Default::default()
         })
     }
 }

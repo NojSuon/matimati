@@ -303,6 +303,7 @@ impl Conjugation {
                         es_plural: es(tense, person, true),
                         singular: build(&verb, tense.form, i, false),
                         plural: Some(build(&verb, tense.form, i, true)),
+                        ..Default::default()
                     })
                     .collect(),
             })
@@ -316,6 +317,7 @@ impl Conjugation {
                 .or_else(|| opts.es().map(str::to_string)),
             note: entry.and_then(|e| e.note.clone()),
             tables,
+            ..Default::default()
         })
     }
 }

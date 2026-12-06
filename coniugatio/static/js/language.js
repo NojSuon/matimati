@@ -24,7 +24,7 @@ function hero() {
   <section class="lang-hero">
     <div class="wrap">
       ${w(lang.endonym)}
-      <h1>${e(lang.variant)}${lang.status === "available" ? "" : t(" · próximamente", " · coming soon", " · 即将推出")}</h1>
+      <h1>${e(lang.name)}${lang.status === "available" ? "" : t(" · próximamente", " · coming soon", " · 即将推出")}</h1>
     </div>
   </section>`;
 }
@@ -282,12 +282,15 @@ function renderResult(data, own = false) {
           : ""
       }</p>`
     : data.known
-    ? `<p class="notice notice--ok result-note">${w(data.root)} «${e(data.meaning)}» ${t("está en el diccionario", "is in the dictionary", "在词典中")}${
+    ? `<p class="notice notice--ok result-note">${w(data.root_display || data.root)} «${e(data.meaning)}» ${t("está en el diccionario", "is in the dictionary", "在词典中")}${
         data.note ? ` (${e(data.note)}).` : "."
       }</p>`
     : `<p class="notice result-note">${t("Este verbo no está en nuestra lista, así que aplicamos las reglas generales. Revisa sus formas en el diccionario: algunos verbos cambian de manera distinta.", "This verb isn't in our list, so we applied the general rules. Check its forms in the dictionary: some verbs change in their own way.", "这个动词不在我们的列表中，所以我们使用了一般规则。请在词典中核对它的形式：有些动词的变化方式不同。")}</p>`;
 
   const es = (text) => (text ? `<span class="es" lang="${t("es", "en", "zh")}">${e(text)}</span>` : "");
+  // A romanization under a form in another script (Jejueo: McCune–Reischauer).
+  const rom = (text) => (text ? `<span class="rom">${e(text)}</span>` : "");
+  const root = `${w(data.root_display || data.root)}${rom(data.root_romanized)}`;
   // A dash where a construction has no such person (imperatives are 2nd
   // person only); Otomí explains its missing 3rd person plural instead.
   const EMPTY = `<span class="caption" aria-label="${t("no existe", "does not exist", "不存在")}">—</span>`;
@@ -316,8 +319,8 @@ function renderResult(data, own = false) {
           .map(
             (r) => `<tr>
               <th scope="row" class="person">${e(r.person)}</th>
-              <td>${r.singular ? w(r.singular) : EMPTY}${es(r.es_singular)}</td>
-              ${two ? `<td>${r.plural ? w(r.plural) : noPlural}${es(r.es_plural)}</td>` : ""}
+              <td>${r.singular ? w(r.singular) : EMPTY}${rom(r.singular_romanized)}${es(r.es_singular)}</td>
+              ${two ? `<td>${r.plural ? w(r.plural) : noPlural}${rom(r.plural_romanized)}${es(r.es_plural)}</td>` : ""}
             </tr>`
           )
           .join("")}</tbody>
@@ -346,7 +349,7 @@ function renderResult(data, own = false) {
     .join("");
 
   return `
-    <div class="result-head">${w(data.root)}${data.meaning ? `<span class="caption">«${e(data.meaning)}»</span>` : ""}</div>
+    <div class="result-head">${root}${data.meaning ? `<span class="caption">«${e(data.meaning)}»</span>` : ""}</div>
     ${status}
     ${tabs}
     ${panels}`;

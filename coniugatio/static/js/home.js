@@ -46,7 +46,7 @@ function card(lang) {
   const body = `
     <span class="tag">${available ? t("Disponible", "Available", "可用") : t("Próximamente", "Coming soon", "即将推出")}</span>
     ${langWord(lang.endonym, "span", "endonym")}
-    <span class="name">${escapeHtml(lang.variant)}</span>
+    <span class="name">${escapeHtml(lang.name)}</span>
     <span class="region">${escapeHtml(lang.region)}</span>
     <span class="family">${escapeHtml([label(FAMILIES, lang.family), label(AREAS, lang.area)].filter(Boolean).join(" · "))}</span>
     <p class="summary">${escapeHtml(lang.summary)}</p>
