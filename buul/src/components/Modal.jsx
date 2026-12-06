@@ -1,21 +1,24 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect } from 'react';
 
 import { useStrings } from '../i18n';
+/** @typedef {import('react').ReactNode} ReactNode */
 
-export type ModalKind = 'learn' | 'settings' | 'account' | 'about' | 'privacy' | 'online';
+/** @typedef {'learn' | 'settings' | 'account' | 'about' | 'privacy' | 'online'} ModalKind */
 
-interface Props {
-  title: string;
-  onClose: () => void;
-  className?: string;
-  children: ReactNode;
-}
+/**
+ * @typedef {object} Props
+ * @property {string} title
+ * @property {() => void} onClose
+ * @property {string} [className]
+ * @property {ReactNode} children
+ */
 
-export default function Modal({ title, onClose, className, children }: Props) {
+/** @param {Props} props */
+export default function Modal({ title, onClose, className, children }) {
   const t = useStrings();
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);

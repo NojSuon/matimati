@@ -21,31 +21,33 @@ import {
   where,
 } from 'firebase/firestore';
 import { auth, db } from './firebase';
-import type { Mode } from './game';
+/** @typedef {import('./game').Mode} Mode */
 
-// Everything about accounts that talks to Firebase. It's loaded on demand (see account.tsx), so
+// Everything about accounts that talks to Firebase. It's loaded on demand (see account.jsx), so
 // the game itself starts without waiting for it.
 
-export interface ModeStats {
-  played: number;
-  won: number;
-}
+/**
+ * @typedef {object} ModeStats
+ * @property {number} played
+ * @property {number} won
+ */
 
-export interface Profile {
-  nickname: string;
-  stats: Record<Mode, ModeStats>;
-}
+/**
+ * @typedef {object} Profile
+ * @property {string} nickname
+ * @property {Record<Mode, ModeStats>} stats
+ */
 
-export interface SignedInUser {
-  uid: string;
-  // Guests are signed in anonymously: a random id, no email or name.
-  guest: boolean;
-}
+/**
+ * @typedef {object} SignedInUser
+ * @property {string} uid
+ * @property {boolean} guest Guests are signed in anonymously: a random id, no email or name.
+ */
 
 const provider = new GoogleAuthProvider();
-const userDoc = (uid: string) => doc(db, 'users', uid);
+const userDoc = (uid) => doc(db, 'users', uid);
 
-export const watchUser = (callback: (user: SignedInUser | null) => void) =>
+export const watchUser = (callback) =>
   onAuthStateChanged(auth, (user) => callback(user ? { uid: user.uid, guest: user.isAnonymous } : null));
 
 export async function signInWithGoogle() {
@@ -53,7 +55,7 @@ export async function signInWithGoogle() {
 }
 
 // Signs a guest in anonymously so they can play online; returns their id.
-export async function signInAsGuest(): Promise<string> {
+export async function signInAsGuest() {
   if (auth.currentUser) return auth.currentUser.uid;
   return (await signInAnonymously(auth)).user.uid;
 }
@@ -61,7 +63,8 @@ export async function signInAsGuest(): Promise<string> {
 export const signOutUser = () => signOut(auth);
 
 // Loads the player's profile, or null on their first sign-in, before they've chosen a nickname.
-export async function loadProfile(uid: string): Promise<Profile | null> {
+/** @param {string} uid */
+export async function loadProfile(uid) {
   const snap = await getDoc(userDoc(uid));
   if (!snap.exists()) return null;
   const data = snap.data();
@@ -70,8 +73,12 @@ export async function loadProfile(uid: string): Promise<Profile | null> {
 
 // Creates the profile with the nickname the player chose, so we never copy their real name from
 // their Google account.
-export async function createProfile(uid: string, nickname: string): Promise<Profile> {
-  const profile: Profile = {
+/**
+ * @param {string} uid
+ * @param {string} nickname
+ */
+export async function createProfile(uid, nickname) {
+  const profile = {
     nickname,
     stats: { race: { played: 0, won: 0 }, capture: { played: 0, won: 0 } },
   };
@@ -79,9 +86,9 @@ export async function createProfile(uid: string, nickname: string): Promise<Prof
   return profile;
 }
 
-export const saveNickname = (uid: string, nickname: string) => updateDoc(userDoc(uid), { nickname });
+export const saveNickname = (uid, nickname) => updateDoc(userDoc(uid), { nickname });
 
-export const recordGame = (uid: string, mode: Mode, won: boolean) =>
+export const recordGame = (uid, mode, won) =>
   updateDoc(userDoc(uid), {
     [`stats.${mode}.played`]: increment(1),
     [`stats.${mode}.won`]: increment(won ? 1 : 0),

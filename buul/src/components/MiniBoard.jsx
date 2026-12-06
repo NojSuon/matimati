@@ -1,29 +1,32 @@
-import { useId, type CSSProperties } from 'react';
-import { COLUMNS, type Player } from '../game';
+import { useId } from 'react';
+import { COLUMNS } from '../game';
+/** @typedef {import('react').CSSProperties} CSSProperties */
+/** @typedef {import('../game').Player} Player */
 
 // A small, static board used to illustrate the rules in the Learn popup.
 
-export interface DiagramPiece {
-  player: Player;
-  col: number;
-  row: number;
-  // ghost: where a piece was; captured: taken by the enemy; highlight: where it ends up; crowned: just crowned
-  state?: 'ghost' | 'captured' | 'highlight' | 'crowned';
-}
+/**
+ * @typedef {object} DiagramPiece
+ * @property {Player} player
+ * @property {number} col
+ * @property {number} row
+ * @property {'ghost' | 'captured' | 'highlight' | 'crowned'} [state] ghost: where a piece was; captured: taken by the enemy; highlight: where it ends up; crowned: just crowned
+ */
 
-export interface DiagramMove {
-  row: number;
-  from: number;
-  // A column past the last one (11) draws the arrow running off the end of the board.
-  to: number;
-  style?: 'solid' | 'dashed' | 'blocked';
-}
+/**
+ * @typedef {object} DiagramMove
+ * @property {number} row
+ * @property {number} from
+ * @property {number} to A column past the last one (11) draws the arrow running off the end of the board.
+ * @property {'solid' | 'dashed' | 'blocked'} [style]
+ */
 
-interface Props {
-  rows?: number;
-  pieces: DiagramPiece[];
-  moves?: DiagramMove[];
-}
+/**
+ * @typedef {object} Props
+ * @property {number} [rows]
+ * @property {DiagramPiece[]} pieces
+ * @property {DiagramMove[]} [moves]
+ */
 
 const COL_W = 30;
 const GAP = 2;
@@ -31,12 +34,13 @@ const ROW_H = 30;
 const TOP = 14;
 const OVERHANG = 26; // room on the right for arrows that run off the board
 
-const COLOR: Record<Player, string> = { A: 'var(--teal)', B: 'var(--orange)' };
+const COLOR = { A: 'var(--teal)', B: 'var(--orange)' };
 const BOARD_W = COLUMNS.length * (COL_W + GAP) - GAP;
-const cx = (col: number) => (col >= COLUMNS.length ? BOARD_W + OVERHANG - 6 : col * (COL_W + GAP) + COL_W / 2);
-const cy = (row: number) => TOP + row * ROW_H + ROW_H / 2;
+const cx = (col) => (col >= COLUMNS.length ? BOARD_W + OVERHANG - 6 : col * (COL_W + GAP) + COL_W / 2);
+const cy = (row) => TOP + row * ROW_H + ROW_H / 2;
 
-export default function MiniBoard({ rows = 3, pieces, moves = [] }: Props) {
+/** @param {Props} props */
+export default function MiniBoard({ rows = 3, pieces, moves = [] }) {
   const markerId = `arrow${useId().replace(/:/g, '')}`;
   const height = TOP + rows * ROW_H + 6;
 
@@ -88,7 +92,7 @@ export default function MiniBoard({ rows = 3, pieces, moves = [] }: Props) {
         <span
           key={i}
           className={`mini-piece${piece.state ? ` mini-piece-${piece.state}` : ''}`}
-          style={{ left: cx(piece.col), top: cy(piece.row), '--piece': COLOR[piece.player] } as CSSProperties}
+          style={{ left: cx(piece.col), top: cy(piece.row), '--piece': COLOR[piece.player] }}
         >
           {piece.state === 'captured' && '✕'}
           {piece.state === 'crowned' && '♛'}

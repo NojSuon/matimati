@@ -1,23 +1,26 @@
 import { useState } from 'react';
-import { MODES, type Mode, type Opponent } from '../game';
+import { MODES } from '../game';
 import { useStrings } from '../i18n';
-import type { ModalKind } from './Modal';
+/** @typedef {import('../game').Mode} Mode */
+/** @typedef {import('../game').Opponent} Opponent */
+/** @typedef {import('./Modal').ModalKind} ModalKind */
 
-export type Theme = 'light' | 'dark';
+/** @typedef {'light' | 'dark'} Theme */
 
-interface Props {
-  opponent: Opponent;
-  mode: Mode;
-  // Picking a mode under "Play online" creates an online game; under "Play with bots", a bot game.
-  onStart: (opponent: Opponent, mode: Mode) => void;
-  onJoin: () => void;
-  onOpen: (modal: ModalKind) => void;
-  theme: Theme;
-  onToggleTheme: () => void;
-}
+/**
+ * @typedef {object} Props
+ * @property {Opponent} opponent
+ * @property {Mode} mode
+ * @property {(opponent: Opponent, mode: Mode) => void} onStart Picking a mode under "Play online" creates an online game; under "Play with bots", a bot game.
+ * @property {() => void} onJoin
+ * @property {(modal: ModalKind) => void} onOpen
+ * @property {Theme} theme
+ * @property {() => void} onToggleTheme
+ */
 
 // Switches between light and dark; the label names the mode it switches to.
-export function ThemeButton({ theme, onToggle, compact }: { theme: Theme; onToggle: () => void; compact?: boolean }) {
+/** @param {{ theme: Theme; onToggle: () => void; compact?: boolean }} props */
+export function ThemeButton({ theme, onToggle, compact }) {
   const t = useStrings();
   const label = theme === 'dark' ? t.nav.lightMode : t.nav.darkMode;
   const icon = theme === 'dark' ? '☀' : '☾';
@@ -36,10 +39,11 @@ export function ThemeButton({ theme, onToggle, compact }: { theme: Theme; onTogg
   );
 }
 
-export default function LeftSidebar({ opponent, mode, onStart, onJoin, onOpen, theme, onToggleTheme }: Props) {
+/** @param {Props} props */
+export default function LeftSidebar({ opponent, mode, onStart, onJoin, onOpen, theme, onToggleTheme }) {
   const t = useStrings();
-  const [expanded, setExpanded] = useState<Opponent | null>('bot');
-  const sections: { id: Opponent; label: string }[] = [
+  const [expanded, setExpanded] = useState('bot');
+  const sections = [
     { id: 'online', label: t.nav.playOnline },
     { id: 'bot', label: t.nav.playBots },
   ];

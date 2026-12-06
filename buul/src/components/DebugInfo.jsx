@@ -1,7 +1,8 @@
 // Opened by adding ?debug to the address: shows which build loaded and what the device reports,
 // to troubleshoot layouts on phones we can't inspect directly.
-export default function DebugInfo({ mobile }: { mobile: boolean }) {
-  const rows: [string, string][] = [
+/** @param {{ mobile: boolean }} props */
+export default function DebugInfo({ mobile }) {
+  const rows = [
     ['Build', __BUILD_TIME__],
     ['Layout', mobile ? 'phone' : 'desktop'],
     ['Window', `${window.innerWidth} × ${window.innerHeight}`],

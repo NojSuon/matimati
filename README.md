@@ -109,7 +109,7 @@ The site's sister projects now live here too, each in its own folder with its fu
 
 | Folder | Project | Built with |
 |---|---|---|
-| `buul/` | Buul, the board game, with online play (Firebase) | TypeScript (React, Vite); JavaScript port in a follow-up PR |
+| `buul/` | Buul, the board game, with online play (Firebase) | JavaScript (React, Vite) |
 | `chinamitl/` | Chinamitl, a 3D chinampa explorer | JavaScript (three.js, Vite) |
 | `coniugatio/` | Coniugatio, learn indigenous languages and conjugate their verbs | Rust (core, WebAssembly, site generator), JavaScript in the page |
 | `epi-olmec/` | Fonts and an online keyboard for the Epi-Olmec script | Rust (font forge, WebAssembly, site), JavaScript in the page |

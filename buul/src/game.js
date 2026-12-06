@@ -1,56 +1,58 @@
-export type Player = 'A' | 'B';
-export type Mode = 'race' | 'capture';
-export type Opponent = 'online' | 'bot';
+/** @typedef {'A' | 'B'} Player */
+/** @typedef {'race' | 'capture'} Mode */
+/** @typedef {'online' | 'bot'} Opponent */
 
 export const COLUMNS = 'ABCDEFGHIJK'.split('');
 export const ROWS = 5;
 
-export const MODES: { id: Mode; name: string }[] = [
+export const MODES = [
   { id: 'race', name: "Ixi'im Beel" },
   { id: 'capture', name: "Noj Ba'atel" },
 ];
 
-export interface Piece {
-  id: string;
-  player: Player;
-  row: number;
-  col: number;
-}
+/**
+ * @typedef {object} Piece
+ * @property {string} id
+ * @property {Player} player
+ * @property {number} row
+ * @property {number} col
+ */
 
-export interface Move {
-  player: Player;
-  label: string;
-}
+/**
+ * @typedef {object} Move
+ * @property {Player} player
+ * @property {string} label
+ */
 
 // The capture made by the previous move, if it was one. Noj Ba'atel uses it for rescues and truces:
 // `exchange` lists every piece involved so far, and `scoreBefore` the scores before it started.
-export interface LastCapture {
-  by: string;
-  victim: string;
-  rescue: boolean;
-  exchange: string[];
-  scoreBefore: Record<Player, number>;
-}
+/**
+ * @typedef {object} LastCapture
+ * @property {string} by
+ * @property {string} victim
+ * @property {boolean} rescue
+ * @property {string[]} exchange
+ * @property {Record<Player, number>} scoreBefore
+ */
 
-export interface GameState {
-  mode: Mode;
-  pieces: Piece[];
-  // Pieces captured in Noj Ba'atel, kept so a rescue or truce can bring them back.
-  out: Piece[];
-  crowned: Record<Player, number>;
-  captured: Record<Player, number>;
-  dice: Record<Player, boolean[] | null>;
-  roll: number | null;
-  turn: Player;
-  moves: Move[];
-  lastCapture: LastCapture | null;
-  // A special outcome of the last move, for the board to announce.
-  event: 'rescue' | 'truce' | null;
-  winner: Player | 'draw' | null;
-}
+/**
+ * @typedef {object} GameState
+ * @property {Mode} mode
+ * @property {Piece[]} pieces
+ * @property {Piece[]} out Pieces captured in Noj Ba'atel, kept so a rescue or truce can bring them back.
+ * @property {Record<Player, number>} crowned
+ * @property {Record<Player, number>} captured
+ * @property {Record<Player, boolean[] | null>} dice
+ * @property {number | null} roll
+ * @property {Player} turn
+ * @property {Move[]} moves
+ * @property {LastCapture | null} lastCapture
+ * @property {'rescue' | 'truce' | null} event A special outcome of the last move, for the board to announce.
+ * @property {Player | 'draw' | null} winner
+ */
 
-function startingPieces(): Piece[] {
-  const pieces: Piece[] = [];
+function startingPieces() {
+  const pieces = [];
   for (let row = 0; row < ROWS; row++) {
     pieces.push({ id: `A${row}`, player: 'A', row, col: 0 });
     pieces.push({ id: `B${row}`, player: 'B', row, col: COLUMNS.length - 1 });
@@ -58,7 +60,8 @@ function startingPieces(): Piece[] {
   return pieces;
 }
 
-export function newGame(mode: Mode): GameState {
+/** @param {Mode} mode */
+export function newGame(mode) {
   return {
     mode,
     pieces: startingPieces(),
@@ -75,25 +78,30 @@ export function newGame(mode: Mode): GameState {
   };
 }
 
-export const other = (player: Player): Player => (player === 'A' ? 'B' : 'A');
+export const other = (player) => (player === 'A' ? 'B' : 'A');
 
 // Player A marches left to right, player B right to left.
-const direction = (player: Player) => (player === 'A' ? 1 : -1);
-export const homeCol = (player: Player) => (player === 'A' ? 0 : COLUMNS.length - 1);
-const onBoard = (col: number) => col >= 0 && col < COLUMNS.length;
-export const targetCol = (piece: Piece, roll: number) => piece.col + direction(piece.player) * roll;
+const direction = (player) => (player === 'A' ? 1 : -1);
+export const homeCol = (player) => (player === 'A' ? 0 : COLUMNS.length - 1);
+const onBoard = (col) => col >= 0 && col < COLUMNS.length;
+export const targetCol = (piece, roll) => piece.col + direction(piece.player) * roll;
 
 // Four two-faced dice: the roll is the number of marked faces, and no marks counts as 5.
-export function throwDice(): boolean[] {
+export function throwDice() {
   return Array.from({ length: 4 }, () => Math.random() < 0.5);
 }
 
-export function diceValue(dice: boolean[]): number {
+/** @param {boolean[]} dice */
+export function diceValue(dice) {
   const marked = dice.filter(Boolean).length;
   return marked === 0 ? 5 : marked;
 }
 
-export function canMove(state: GameState, piece: Piece): boolean {
+/**
+ * @param {GameState} state
+ * @param {Piece} piece
+ */
+export function canMove(state, piece) {
   if (state.roll === null || state.winner || piece.player !== state.turn) return false;
   const col = targetCol(piece, state.roll);
   // Reaching or overshooting the end crowns the piece or sends it back to base.
@@ -102,13 +110,18 @@ export function canMove(state: GameState, piece: Piece): boolean {
   return !state.pieces.some((p) => p.player === piece.player && p.col === col);
 }
 
-export function legalMoves(state: GameState): Piece[] {
+/** @param {GameState} state */
+export function legalMoves(state) {
   return state.pieces.filter((piece) => canMove(state, piece));
 }
 
-const endTurn = (state: GameState): GameState => ({ ...state, roll: null, turn: other(state.turn) });
+const endTurn = (state) => ({ ...state, roll: null, turn: other(state.turn) });
 
-export function applyRoll(state: GameState, dice: boolean[]): GameState {
+/**
+ * @param {GameState} state
+ * @param {boolean[]} dice
+ */
+export function applyRoll(state, dice) {
   if (state.roll !== null || state.winner) return state;
   const roll = diceValue(dice);
   const next = { ...state, dice: { ...state.dice, [state.turn]: dice }, roll };
@@ -124,18 +137,23 @@ export function applyRoll(state: GameState, dice: boolean[]): GameState {
 // Where a piece would end up with the current roll. `col` is the column it lands on (the last column
 // when it is crowned, its own home column when it goes back to base).
 // A capture in Noj Ba'atel can also rescue a piece or trigger a truce (see movePiece).
-export interface MovePreview {
-  kind: 'move' | 'capture' | 'crown' | 'base';
-  col: number;
-  capturedId?: string;
-  effect?: 'rescue' | 'truce';
-}
+/**
+ * @typedef {object} MovePreview
+ * @property {'move' | 'capture' | 'crown' | 'base'} kind
+ * @property {number} col
+ * @property {string} [capturedId]
+ * @property {'rescue' | 'truce'} [effect]
+ */
 
-export function previewMove(state: GameState, pieceId: string): MovePreview | null {
+/**
+ * @param {GameState} state
+ * @param {string} pieceId
+ */
+export function previewMove(state, pieceId) {
   const piece = state.pieces.find((p) => p.id === pieceId);
   if (!piece || !canMove(state, piece)) return null;
 
-  const col = targetCol(piece, state.roll!);
+  const col = targetCol(piece, state.roll);
   const lastCol = homeCol(other(piece.player));
 
   // In the race a piece is crowned only by landing exactly on the last column.
@@ -154,16 +172,20 @@ export function previewMove(state: GameState, pieceId: string): MovePreview | nu
   return { kind: 'capture', col, capturedId: enemy.id, effect };
 }
 
-export function movePiece(state: GameState, pieceId: string): GameState {
+/**
+ * @param {GameState} state
+ * @param {string} pieceId
+ */
+export function movePiece(state, pieceId) {
   const preview = previewMove(state, pieceId);
   if (!preview) return state;
 
-  const piece = state.pieces.find((p) => p.id === pieceId)!;
+  const piece = state.pieces.find((p) => p.id === pieceId);
   const crowned = { ...state.crowned };
   let captured = { ...state.captured };
   let pieces = state.pieces.filter((p) => p.id !== piece.id);
   let out = state.out;
-  let lastCapture: LastCapture | null = null;
+  let lastCapture = null;
   let to = COLUMNS[preview.col];
 
   if (preview.kind === 'crown') {
@@ -172,7 +194,7 @@ export function movePiece(state: GameState, pieceId: string): GameState {
   } else {
     pieces.push({ ...piece, col: preview.col });
     if (preview.kind === 'capture') {
-      const enemy = pieces.find((p) => p.id === preview.capturedId)!;
+      const enemy = pieces.find((p) => p.id === preview.capturedId);
       pieces = pieces.filter((p) => p !== enemy);
       captured[piece.player]++;
       to += '×';
@@ -186,7 +208,7 @@ export function movePiece(state: GameState, pieceId: string): GameState {
         if (preview.effect === 'rescue') {
           // ...unless it rescues the piece the enemy just took: that piece returns to base and
           // the enemy loses the point for it.
-          const rescued = out.find((p) => p.id === previous!.victim)!;
+          const rescued = out.find((p) => p.id === previous.victim);
           out = out.filter((p) => p !== rescued);
           pieces.push({ ...rescued, col: homeCol(rescued.player) });
           captured[enemy.player]--;
@@ -194,21 +216,21 @@ export function movePiece(state: GameState, pieceId: string): GameState {
             by: piece.id,
             victim: enemy.id,
             rescue: true,
-            exchange: [...previous!.exchange, piece.id],
-            scoreBefore: previous!.scoreBefore,
+            exchange: [...previous.exchange, piece.id],
+            scoreBefore: previous.scoreBefore,
           };
           to += '↺';
         } else if (preview.effect === 'truce') {
           // Capturing the rescuer straight back is a truce: every piece involved in the exchange
           // returns to base, and the exchange's points are cancelled.
-          const involved = new Set([...previous!.exchange, piece.id, enemy.id]);
+          const involved = new Set([...previous.exchange, piece.id, enemy.id]);
           const returning = [...pieces, ...out].filter((p) => involved.has(p.id));
           pieces = [
             ...pieces.filter((p) => !involved.has(p.id)),
             ...returning.map((p) => ({ ...p, col: homeCol(p.player) })),
           ];
           out = out.filter((p) => !involved.has(p.id));
-          captured = { ...previous!.scoreBefore };
+          captured = { ...previous.scoreBefore };
           to += '⟲';
         } else {
           lastCapture = {
@@ -223,7 +245,7 @@ export function movePiece(state: GameState, pieceId: string): GameState {
     }
   }
 
-  const roll = state.roll!;
+  const roll = state.roll;
 
   return endTurn({
     ...state,
@@ -239,12 +261,17 @@ export function movePiece(state: GameState, pieceId: string): GameState {
 }
 
 // Race: first to crown all five pieces. Capture: first to capture all five enemy pieces.
+/**
+ * @param {Mode} mode
+ * @param {Record<Player, number>} crowned
+ * @param {Record<Player, number>} captured
+ */
 function findWinner(
-  mode: Mode,
-  crowned: Record<Player, number>,
-  captured: Record<Player, number>,
-): GameState['winner'] {
-  const players: Player[] = ['A', 'B'];
+  mode,
+  crowned,
+  captured,
+) {
+  const players = ['A', 'B'];
   const score = mode === 'race' ? crowned : captured;
   return players.find((p) => score[p] === ROWS) ?? null;
 }

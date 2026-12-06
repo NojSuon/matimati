@@ -1,26 +1,30 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { useAccount } from '../account';
-import type { PieceColor } from '../colors';
-import { MODES, type Mode } from '../game';
+import { MODES } from '../game';
 import { useStrings } from '../i18n';
 import { suggestNickname } from '../nickname';
-import { formatCode, inviteLink, toOnlineError, type OnlineError, type useOnlineGame } from '../online';
+import { formatCode, inviteLink, toOnlineError } from '../online';
 import Modal from './Modal';
 import NicknameForm from './NicknameForm';
+/** @typedef {import('react').FormEvent} FormEvent */
+/** @typedef {import('../colors').PieceColor} PieceColor */
+/** @typedef {import('../game').Mode} Mode */
+/** @typedef {import('../online').OnlineError} OnlineError */
+/** @typedef {import('../online').useOnlineGame} useOnlineGame */
 
-export type OnlineIntent = { kind: 'create'; mode: Mode } | { kind: 'join'; code?: string };
+/** @typedef {{ kind: 'create'; mode: Mode } | { kind: 'join'; code?: string }} OnlineIntent */
 
-type Problem = OnlineError | 'bad-code';
+/** @typedef {OnlineError | 'bad-code'} Problem */
 
-interface Props {
-  intent: OnlineIntent;
-  online: ReturnType<typeof useOnlineGame>;
-  // Your piece colour, shared with your friend.
-  color: PieceColor;
-  onClose: () => void;
-  onOpenAccount: () => void;
-  onCancelGame: () => void;
-}
+/**
+ * @typedef {object} Props
+ * @property {OnlineIntent} intent
+ * @property {ReturnType<typeof useOnlineGame>} online
+ * @property {PieceColor} color Your piece colour, shared with your friend.
+ * @property {() => void} onClose
+ * @property {() => void} onOpenAccount
+ * @property {() => void} onCancelGame
+ */
 
 // Guests' last nickname is remembered in this browser, so they don't retype it every game.
 const GUEST_NAME_KEY = 'buul.guestName';
@@ -33,7 +37,8 @@ function storedGuestName() {
   }
 }
 
-function storeGuestName(name: string) {
+/** @param {string} name */
+function storeGuestName(name) {
   try {
     localStorage.setItem(GUEST_NAME_KEY, name);
   } catch {
@@ -41,13 +46,14 @@ function storeGuestName(name: string) {
   }
 }
 
-export default function OnlineModal({ intent, online, color, onClose, onOpenAccount, onCancelGame }: Props) {
+/** @param {Props} props */
+export default function OnlineModal({ intent, online, color, onClose, onOpenAccount, onCancelGame }) {
   const t = useStrings();
   const o = t.online;
   const account = useAccount();
   const [code, setCode] = useState(intent.kind === 'join' ? intent.code ?? '' : '');
   const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState<Problem | null>(null);
+  const [problem, setProblem] = useState(null);
   const [copied, setCopied] = useState(false);
   const [guestName] = useState(() => storedGuestName() ?? suggestNickname());
 
@@ -57,11 +63,11 @@ export default function OnlineModal({ intent, online, color, onClose, onOpenAcco
     online.session?.side === 'A' &&
     online.game?.status === 'waiting' &&
     online.game.mode === intent.mode;
-  const modeName = intent.kind === 'create' ? MODES.find((m) => m.id === intent.mode)!.name : '';
+  const modeName = intent.kind === 'create' ? MODES.find((m) => m.id === intent.mode).name : '';
   const submitLabel = intent.kind === 'create' ? o.create : o.join;
 
   // Creates or joins the game as `nickname`, signing in as a guest first if needed.
-  const go = async (nickname: string) => {
+  const go = async (nickname) => {
     const digits = code.replace(/\D/g, '');
     if (intent.kind === 'join' && digits.length !== 6) return setProblem('bad-code');
     setBusy(true);
@@ -94,7 +100,7 @@ export default function OnlineModal({ intent, online, color, onClose, onOpenAcco
         <div className="modal-body account-body">
           <p>{o.share}</p>
           <div className="online-code" aria-label={o.codeLabel}>
-            {formatCode(online.session!.code)}
+            {formatCode(online.session.code)}
           </div>
           <input className="online-link" value={link} readOnly onFocus={(e) => e.target.select()} aria-label={o.inviteLabel} />
           <div className="account-row">
@@ -150,9 +156,9 @@ export default function OnlineModal({ intent, online, color, onClose, onOpenAcco
         {account.status === 'signedIn' && account.profile && (
           <form
             className="account-field"
-            onSubmit={(e: FormEvent) => {
+            onSubmit={(e) => {
               e.preventDefault();
-              go(account.profile!.nickname);
+              go(account.profile.nickname);
             }}
           >
             <p>{o.playingAs(account.profile.nickname)}</p>
