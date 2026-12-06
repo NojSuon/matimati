@@ -71,7 +71,7 @@ image_alt = "Mati Mati 的 Instagram 帖子"
 video = "视频"
 carousel = "多图"
 title = "在 Instagram 上关注我们"
-lead = "@matidemati 的最新内容，每天更新。"
+lead = "@matidemati 的最新内容。"
 follow = "在 Instagram 上查看 @{handle}"
 empty = "我们的 Instagram 帖子会显示在这里。现在可以先去 @matidemati 看看。"
 

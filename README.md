@@ -11,7 +11,7 @@ A small Rust program turns the content into static HTML for GitHub Pages:
 | Folder / file | What it holds |
 |---|---|
 | `content/articles/es/`, `en/`, `zh/` | One Markdown file per article |
-| `content/instagram.toml` | Instagram posts by hand (used only without the API token) |
+| `content/instagram.toml` | Instagram posts shown on the home page, listed by hand |
 | `site.toml` | Name, email, Instagram, Ko-fi, projects (home carousel), newsletter and ads |
 | `i18n/es.toml`, `en.toml`, `zh.toml` | Every interface text, per language |
 | `templates/` | HTML templates (MiniJinja, Jinja-like syntax) |
@@ -51,18 +51,9 @@ Inside the text you can use:
 
 Words in indigenous languages should be checked with speakers before publishing (Manual §02).
 
-## Instagram, automatically
+## Instagram posts on the home page
 
-Every 3 hours the site rebuilds and pulls the latest 6 posts from @matidemati through the official Instagram API. Images are copied into the site, so they keep working. One-time setup:
-
-1. The Instagram account must be **professional** (Business or Creator): in the app, Settings → Account type and tools.
-2. At https://developers.facebook.com create an app with the use case **Manage messaging & content on Instagram**, connect a business portfolio, and under **API setup with Unified login** create a configuration (any redirect URL, e.g. this site's address). In **2. Generate access tokens**, add @matidemati (it needs the *Instagram Tester* role under App roles → Roles while the app is unpublished) and generate a token.
-3. In this repository: **Settings → Secrets and variables → Actions → New repository secret**, name `INSTAGRAM_TOKEN`, value: the token. Both kinds work: `IG…` tokens (Instagram Login, refreshed on every build) and `EAA…` system-user tokens (never expire). With an `EAA…` token, if the build log says it couldn't find the account, also add a repository **variable** (Variables tab) `INSTAGRAM_USER_ID` with the account's number from the Meta dashboard.
-4. Run the workflow once (Actions → Deploy to GitHub Pages → Run workflow).
-
-Each build also refreshes the token's 60-day validity, so as long as the site rebuilds daily it keeps working. If the API fails, the build doesn't: the home page falls back to `content/instagram.toml`.
-
-To preview the grid without a token, point `INSTAGRAM_FIXTURE` at a saved API answer (JSON with a `data` list).
+The home page shows the posts listed in `content/instagram.toml`, added by hand (the file explains how). The site never connects to Instagram.
 
 ## Look and feel
 
