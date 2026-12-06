@@ -10,5 +10,5 @@ crate-type = ["cdylib"]
 [dependencies]
 coniugatio-core.workspace = true
 serde_json.workspace = true
-# Keep in sync with the wasm-bindgen-cli version in .github/workflows/pages.yml
+# Keep in sync with the wasm-bindgen-cli version in the root .github/workflows/pages.yml
 wasm-bindgen = "=0.2.100"
