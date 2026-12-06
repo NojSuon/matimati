@@ -2,7 +2,7 @@
 
 The main Mati Mati website: magazine, tools, about, support (Ko-fi) and contact, in Spanish (main language), English and Chinese. Built with the Mati Mati brand (Manual de Identidad Visual v2.0).
 
-Live site: https://nojsuon.github.io/matimati/ (English: `/en/`, Chinese: `/zh/`)
+Live site: https://nojsun.github.io/matimati/ (English: `/en/`, Chinese: `/zh/`)
 
 ## How it works
 

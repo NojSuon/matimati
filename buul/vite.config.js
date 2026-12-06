@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  // Relative asset paths, so the build works at any address (e.g. nojsuon.github.io/matimati/buul/).
+  // Relative asset paths, so the build works at any address (e.g. nojsun.github.io/matimati/buul/).
   base: './',
   plugins: [react()],
   define: {

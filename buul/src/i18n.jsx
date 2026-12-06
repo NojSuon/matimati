@@ -13,7 +13,7 @@ export const LANGUAGES = [
 
 const en = {
   subtitle: 'The Mayan board game',
-  // The main Mati Mati site, one folder up (nojsuon.github.io/matimati/en/).
+  // The main Mati Mati site, one folder up (nojsun.github.io/matimati/en/).
   mainSite: { label: 'Back to Mati Mati', href: '../en/' },
   menu: 'Menu',
   nav: {
