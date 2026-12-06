@@ -13,6 +13,9 @@ email = ""
 instagram = "matidemati"
 kofi = "https://ko-fi.com/suondilut"
 
+# Community Discord invite. Leave it empty to hide the Discord links.
+discord = "https://discord.gg/nVhb9QxaHe"
+
 # Email newsletter (next phase). The RSS feeds (/feed.xml, /en/feed.xml,
 # /zh/feed.xml) are already published: a service such as MailerLite or
 # Buttondown reads them and emails each new article to subscribers.

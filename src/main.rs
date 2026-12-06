@@ -13,7 +13,7 @@
 //! ```
 //!
 //! Content lives outside the code:
-//!   site.toml                    name, links (Ko-fi, Instagram, email), tools
+//!   site.toml                    name, links (Ko-fi, Instagram, Discord, email), tools
 //!   i18n/<locale>.toml           every interface text, per language
 //!   content/articles/<locale>/   one Markdown file per article
 //!   content/instagram.toml       Instagram posts shown on the home page
@@ -117,6 +117,9 @@ struct Config {
     email: String,
     instagram: String,
     kofi: String,
+    /// Discord invite link; empty hides the Discord links.
+    #[serde(default)]
+    discord: String,
     #[serde(default)]
     newsletter: Newsletter,
     #[serde(default)]
