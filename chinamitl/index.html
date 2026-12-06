@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2f6b73" />
+    <title>Chinamitl · Explorador de chinampas</title>
+    <meta name="description" content="Explora, elemento por elemento, una chinampa en low poly y su lugar en Mexiko-Tenochtitlan. Un proyecto de Mati Mati." />
+    <link rel="icon" type="image/png" href="/mati-logo-petroleo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash; light is the default.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('chinamitl-theme'); } catch (e) {}
+        if (t !== 'dark') t = 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body data-mode="chinampa">
+    <canvas id="scene"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo logo-light" src="/mati-logo-petroleo.png" alt="Mati Mati" width="44" height="44" />
+        <img class="logo logo-dark" src="/mati-logo-blanco.png" alt="Mati Mati" width="44" height="44" />
+        <div>
+          <h1>Chinamitl</h1>
+          <p><span data-i18n="subtitle">Explorador de chinampas · Mexiko-Tenochtitlan</span> · <span data-i18n="by">por Mati Mati</span></p>
+        </div>
+      </div>
+      <div class="top-right">
+        <nav class="modes" role="tablist" data-i18n-aria="viewLabel" aria-label="Vista">
+          <button role="tab" data-mode="chinampa" aria-selected="true" data-i18n="modes.chinampa">Chinampa</button>
+          <button role="tab" data-mode="axo" aria-selected="false" data-i18n="modes.axo">Capas</button>
+          <button role="tab" data-mode="city" aria-selected="false" data-i18n="modes.city">Tenochtitlan</button>
+          <button role="tab" data-mode="buildings" aria-selected="false" data-i18n="modes.buildings">Edificios</button>
+        </nav>
+        <div class="langs" id="langs" role="group" data-i18n-aria="langLabel" aria-label="Idioma"></div>
+        <div class="links">
+          <button class="pill theme-btn" id="themeBtn" data-i18n-title="themeDark" data-i18n-aria="themeDark" aria-pressed="false"
+            ><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg
+            ><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg
+          ></button
+          >
+          <a class="pill donate" href="https://ko-fi.com/suondilut" target="_blank" rel="noopener" data-i18n-title="donateLong" data-i18n-aria="donateLong"
+            ><span aria-hidden="true">♥</span><span class="lbl" data-i18n="donate">Dona</span></a
+          >
+          <button class="pill about-btn" id="aboutBtn" data-i18n-title="about" data-i18n-aria="about" aria-haspopup="dialog"
+            ><span aria-hidden="true">i</span><span class="lbl" data-i18n="about">Acerca de · Contacto</span></button
+          >
+        </div>
+      </div>
+    </header>
+
+    <dialog class="about" id="about" aria-labelledby="aboutTitle">
+      <button class="close" id="aboutClose" data-i18n-aria="close" aria-label="Cerrar">×</button>
+      <img src="/mati-logo-petroleo.png" alt="" width="56" height="56" class="about-logo logo-light" />
+      <img src="/mati-logo-blanco.png" alt="" width="56" height="56" class="about-logo logo-dark" />
+      <h2 id="aboutTitle" data-i18n="aboutTitle">Acerca de Mati Mati</h2>
+      <p data-i18n="aboutText1"></p>
+      <p data-i18n="aboutText2"></p>
+      <h3 data-i18n="contactTitle">Contáctanos</h3>
+      <p data-i18n="contactText"></p>
+      <div class="email-row">
+        <a class="email" href="mailto:matimati.info@gmail.com">matimati.info@gmail.com</a>
+        <button class="copy" id="copyEmail" data-i18n="copy">Copiar</button>
+      </div>
+      <h3 data-i18n="donateTitle">Apóyanos</h3>
+      <p data-i18n="donateText"></p>
+      <a class="donate-big" href="https://ko-fi.com/suondilut" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> <span data-i18n="donateLong">Dona en Ko-fi</span></a>
+    </dialog>
+
+    <aside class="legend" id="legend" data-i18n-aria="elements" aria-label="Elementos">
+      <div class="sheet-head">
+        <span class="legend-title" data-i18n="elements">Elementos</span>
+        <button class="close phone-only" id="legendClose" data-i18n-aria="close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="legend-body" id="legendBody"></div>
+    </aside>
+
+    <aside class="info" id="info" aria-live="polite" hidden>
+      <div class="sheet-head phone-only">
+        <button class="back" id="infoBack" data-i18n="back">← Elementos</button>
+      </div>
+      <button class="close" id="infoClose" data-i18n-aria="close" aria-label="Cerrar">×</button>
+      <div id="infoBody"></div>
+    </aside>
+
+    <div class="toolbar" id="toolbar">
+      <button id="sheetBtn" class="phone-only list-btn" aria-controls="legend" data-i18n="elements">Elementos</button>
+      <button id="resetView" data-i18n-title="resetTitle"><span class="wide-only" data-i18n="reset">Reiniciar vista</span><span class="phone-only" data-i18n="resetShort">Reiniciar</span></button>
+      <label class="toggle"><input type="checkbox" id="autoRotate" /> <span data-i18n="spin">Girar</span></label>
+      <label class="toggle"><input type="checkbox" id="physicsToggle" checked /> <span class="wide-only" data-i18n="physics">Física de movimiento</span><span class="phone-only" data-i18n="physicsShort">Física</span></label>
+      <label class="slider only-chinampa"><span data-i18n="explode">Separar capas</span>
+        <input type="range" id="explode" min="0" max="1" step="0.01" value="0" />
+      </label>
+      <div class="axo-controls only-axo">
+        <button id="axoRotL" class="icon" data-i18n-title="rotate" data-i18n-aria="rotate">⟲</button>
+        <button id="layerPrev" class="icon" data-i18n-aria="prevLayer">◀</button>
+        <span id="layerName"></span>
+        <button id="layerNext" class="icon" data-i18n-aria="nextLayer">▶</button>
+        <button id="layerAll" data-i18n="all">Todas</button>
+        <button id="axoRotR" class="icon" data-i18n-title="rotate" data-i18n-aria="rotate">⟳</button>
+      </div>
+      <div class="axo-controls only-buildings">
+        <button id="bldRotL" class="icon" data-i18n-title="rotate" data-i18n-aria="rotate">⟲</button>
+        <button id="bldPrev" class="icon" data-i18n-aria="prevBuilding">◀</button>
+        <span id="bldName" class="stepper-name"></span>
+        <button id="bldNext" class="icon" data-i18n-aria="nextBuilding">▶</button>
+        <button id="bldRotR" class="icon" data-i18n-title="rotate" data-i18n-aria="rotate">⟳</button>
+      </div>
+    </div>
+
+    <div class="tooltip" id="tooltip" hidden></div>
+    <div class="axo-labels" id="axoLabels"></div>
+    <svg class="label-lines" id="labelLines" aria-hidden="true"></svg>
+    <div class="map-labels" id="mapLabels"></div>
+    <p class="hint" id="hint"><span class="wide-only" data-i18n="hint"></span><span class="phone-only" data-i18n="hintTouch"></span></p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
