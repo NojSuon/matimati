@@ -123,6 +123,9 @@
         <h2>{{ t.footer.follow }}</h2>
         <ul class="footer-links">
           <li><a href="{{ links.instagram }}" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> {{ t.common.new_tab }}</span></a></li>
+          {%- if site.discord %}
+          <li><a href="{{ site.discord }}" target="_blank" rel="noopener">Discord<span class="visually-hidden"> {{ t.common.new_tab }}</span></a></li>
+          {%- endif %}
           <li><a href="{{ site.kofi }}" target="_blank" rel="noopener">Ko-fi<span class="visually-hidden"> {{ t.common.new_tab }}</span></a></li>
           {%- if site.email %}
           <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>

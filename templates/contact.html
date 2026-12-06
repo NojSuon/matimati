@@ -17,6 +17,13 @@
       <p>{{ t.contact.instagram_text }}</p>
       <a class="button" href="{{ links.instagram }}" target="_blank" rel="noopener">@{{ site.instagram }}<span class="visually-hidden"> {{ t.common.new_tab }}</span></a>
     </div>
+    {%- if site.discord %}
+    <div class="box">
+      <h2>{{ t.contact.discord_title }}</h2>
+      <p>{{ t.contact.discord_text }}</p>
+      <a class="button" href="{{ site.discord }}" target="_blank" rel="noopener">{{ t.contact.discord_button }}<span class="visually-hidden"> {{ t.common.new_tab }}</span></a>
+    </div>
+    {%- endif %}
     <div class="box box--plain">
       <h2>{{ t.contact.topics_title }}</h2>
       <ul class="check-list">
