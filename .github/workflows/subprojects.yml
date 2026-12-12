@@ -6,9 +6,9 @@ name: Check merged projects
 on:
   push:
     branches: [main]
-    paths: ["buul/**", "chinamitl/**", "coniugatio/**", "epi-olmec/**", ".github/workflows/subprojects.yml"]
+    paths: ["buul/**", "chinamitl/**", "coniugatio/**", "epi-olmec/**", "theme/**", ".github/workflows/subprojects.yml"]
   pull_request:
-    paths: ["buul/**", "chinamitl/**", "coniugatio/**", "epi-olmec/**", ".github/workflows/subprojects.yml"]
+    paths: ["buul/**", "chinamitl/**", "coniugatio/**", "epi-olmec/**", "theme/**", ".github/workflows/subprojects.yml"]
   workflow_dispatch:
 
 permissions:

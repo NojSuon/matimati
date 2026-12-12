@@ -149,8 +149,9 @@ export default function App() {
   ]);
   const [sound, setSound] = useStoredSetting('buul.sound', 'on', ['on', 'off']);
   const [myColor, setMyColor] = useStoredSetting('buul.color', 'turquoise', PIECE_COLOR_IDS);
-  // Light until the player picks dark.
-  const [theme, setTheme] = useStoredSetting('buul.theme', 'light', ['light', 'dark']);
+  // Light until the player picks dark; the choice is shared by every Mati Mati
+  // project (theme/mati-theme.js reads the same key before the page draws).
+  const [theme, setTheme] = useStoredSetting('mati-tema', document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', ['light', 'dark']);
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const [bot, setBot] = useState(() => pickBot(botChoice));
   const [localGame, dispatch] = useReducer(reducer, 'race', newGame);
@@ -194,7 +195,7 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // index.html sets this before the page draws; this keeps it in step with the button.
+  // theme/mati-theme.js sets this before the page draws; this keeps it in step with the button.
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);

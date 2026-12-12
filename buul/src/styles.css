@@ -1,33 +1,34 @@
+/* Buul in the Mati Mati look: tokens, the palette of the day and light/dark
+   come from the shared theme (theme/mati-theme.css, imported first). The
+   players' piece colours stay their own. */
 :root {
-  --navy: #2e3f58;
-  --paper: #f1f5f0;
   --white: #ffffff;
   --teal: #0a8aa8;
   --orange: #f39200;
-  /* Each side's piece colour; the app sets these from the players' picks (see colors.ts). */
+  /* Each side's piece colour; the app sets these from the players' picks (see colors.js). */
   --color-a: var(--teal);
   --ink-a: var(--white);
   --color-b: var(--orange);
   --ink-b: var(--white);
-  --column-light: #eef3ee;
-  --column-dark: #d9dfd9;
-  /* Theme colours, swapped for dark mode below:
-     surface = the white panels and popups, text = text on them, soft = light fills inside them,
-     line = borders, chrome = the navy sidebars and page, strong = navy outlines and filled tabs. */
-  --surface: var(--white);
-  --text: var(--navy);
-  --soft: var(--paper);
-  --line: #d9dfd9;
-  --chrome: var(--navy);
-  --on-chrome: var(--paper);
-  --strong: var(--navy);
-  --on-strong: var(--paper);
-  --link: var(--teal);
-  --danger: #c0392b;
+  --column-light: #f6f0ec;
+  --column-dark: #ebe3de;
+  /* Roles, mapped onto the theme:
+     surface = panels and popups, text = text on them, soft = light fills inside them,
+     line = borders, chrome = the page and sidebars, strong = filled tabs and outlines. */
+  --navy: var(--ink);
+  --paper: var(--bg);
+  --text: var(--ink);
+  --soft: var(--serie-fondo);
+  --chrome: var(--bg);
+  --on-chrome: var(--ink);
+  --strong: var(--boton-bg);
+  --on-strong: var(--boton-texto);
+  --accent: var(--serie-acento);
+  --link: var(--serie-texto);
+  --danger: #a3402a;
   --mini-light: var(--white);
-  color-scheme: light;
-  --radius: 12px;
-  font-family: 'Lilita One', system-ui, sans-serif;
+  --radius: var(--r-tag);
+  font-family: var(--font-cuerpo);
   color: var(--text);
 }
 
@@ -59,6 +60,13 @@ p {
   font-weight: 400;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulo);
+  font-weight: 600;
+}
+
 /* Fixed-size stage, centred and scaled to fit the window from App.tsx. */
 .app {
   position: absolute;
@@ -85,11 +93,11 @@ p {
 
 .rule {
   width: 100%;
-  height: 6px;
+  height: 2px;
   margin: 0;
   border: 0;
-  border-radius: 3px;
-  background: var(--on-chrome);
+  border-radius: 1px;
+  background: var(--line);
 }
 
 .pill-button {
@@ -101,11 +109,12 @@ p {
   min-height: 40px;
   padding: 6px 14px;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--soft);
-  color: var(--text);
-  font-size: 17px;
-  text-transform: uppercase;
+  color: var(--serie-texto);
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  font-size: 16px;
   cursor: pointer;
   transition: transform 0.1s ease, filter 0.15s ease;
 }
@@ -151,12 +160,11 @@ button:focus-visible {
 .brand h1 {
   font-size: 40px;
   line-height: 1;
-  text-transform: uppercase;
+  color: var(--serie-titulo);
 }
 
 .brand p {
   font-size: 19px;
-  text-transform: uppercase;
 }
 
 /* Back to the main Mati Mati site. */
@@ -223,12 +231,11 @@ button:focus-visible {
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  border: 1.5px solid var(--on-chrome);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: transparent;
   color: var(--on-chrome);
   text-align: center;
-  text-transform: uppercase;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -267,7 +274,7 @@ button:focus-visible {
   padding: 4px 0;
   overflow-y: auto;
   list-style: none;
-  border: 1.5px solid var(--on-chrome);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   scrollbar-width: thin;
   scrollbar-color: var(--on-chrome) transparent;
@@ -335,13 +342,11 @@ button:focus-visible {
 .player-title h2 {
   font-size: 34px;
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .player-status {
   font-size: 14px;
-  text-transform: uppercase;
 }
 
 .swatch {
@@ -375,7 +380,6 @@ button:focus-visible {
 
 .crowned-label {
   font-size: 14px;
-  text-transform: uppercase;
 }
 
 .crowned-bar {
@@ -402,7 +406,6 @@ button:focus-visible {
   border: 0;
   border-radius: var(--radius);
   font-size: 16px;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -648,13 +651,11 @@ button:focus-visible {
   font-size: 76px;
   line-height: 1;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .victory-subtitle {
   font-size: 20px;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .victory-actions {
@@ -691,7 +692,6 @@ button:focus-visible {
   border-radius: 999px;
   color: var(--white);
   font-size: 20px;
-  text-transform: uppercase;
   white-space: nowrap;
   box-shadow: 0 8px 24px rgba(46, 63, 88, 0.3);
   transform: translateX(-50%);
@@ -779,7 +779,6 @@ button:focus-visible {
 
 .modal h2 {
   font-size: 28px;
-  text-transform: uppercase;
 }
 
 .modal-body {
@@ -793,9 +792,9 @@ button:focus-visible {
 
 .modal-body h3 {
   margin-top: 6px;
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 18px;
-  text-transform: uppercase;
 }
 
 /* ---------- Bots and settings ---------- */
@@ -804,10 +803,10 @@ button:focus-visible {
   padding: 3px 8px;
   border-radius: 999px;
   color: var(--white);
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -835,7 +834,6 @@ button:focus-visible {
 
 .settings-section h3 {
   font-size: 18px;
-  text-transform: uppercase;
 }
 
 .settings-hint {
@@ -946,8 +944,8 @@ button:focus-visible {
 
 .about-links span {
   width: 84px;
-  font-family: 'Lilita One', system-ui, sans-serif;
-  text-transform: uppercase;
+  font-family: var(--font-titulo);
+  font-weight: 600;
 }
 
 .about-links a {
@@ -968,7 +966,6 @@ button:focus-visible {
 .account-body h3 {
   margin-bottom: 6px;
   font-size: 16px;
-  text-transform: uppercase;
 }
 
 .google-button {
@@ -992,7 +989,8 @@ button:focus-visible {
 
 .google-mark {
   color: #4285f4;
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 20px;
 }
 
@@ -1003,9 +1001,9 @@ button:focus-visible {
 }
 
 .account-label {
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 16px;
-  text-transform: uppercase;
 }
 
 .account-row {
@@ -1078,9 +1076,9 @@ button:focus-visible {
 }
 
 .stats-table th {
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-weight: 400;
-  text-transform: uppercase;
 }
 
 .danger-outline {
@@ -1155,7 +1153,8 @@ button:focus-visible {
   background: var(--surface);
   color: var(--text);
   border-radius: var(--radius);
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 26px;
   letter-spacing: 0.1em;
   text-align: center;
@@ -1202,7 +1201,7 @@ button:focus-visible {
 
 .online-leave {
   background: transparent;
-  border: 1.5px solid var(--on-chrome);
+  border: 1px solid var(--line);
   color: var(--on-chrome);
 }
 
@@ -1213,7 +1212,6 @@ button:focus-visible {
 .notice-title {
   font-size: 34px;
   text-align: center;
-  text-transform: uppercase;
 }
 
 /* ---------- Learn popup ---------- */
@@ -1235,7 +1233,6 @@ button:focus-visible {
   border-radius: var(--radius);
   background: var(--surface);
   font-size: 14px;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -1295,7 +1292,8 @@ button:focus-visible {
   position: absolute;
   top: 2px;
   left: 4px;
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 8px;
 }
 
@@ -1359,7 +1357,8 @@ button:focus-visible {
 
 .dice-example-value {
   margin-left: 4px;
-  font-family: 'Lilita One', system-ui, sans-serif;
+  font-family: var(--font-titulo);
+  font-weight: 600;
   font-size: 16px;
 }
 
@@ -1389,20 +1388,10 @@ button:focus-visible {
 /* ---------- Dark mode ---------- */
 
 :root[data-theme='dark'] {
-  --surface: #1b2430;
-  --text: #e6ebf0;
-  --soft: #283342;
-  --line: #3a4757;
-  --chrome: #10161f;
-  --on-chrome: #e6ebf0;
-  --strong: #e6ebf0;
-  --on-strong: #1b2430;
-  --link: #4cc3e0;
-  --danger: #ef6b5d;
-  --mini-light: #3a4757;
-  --column-light: #283444;
-  --column-dark: #212b39;
-  color-scheme: dark;
+  --danger: #f08a6e;
+  --mini-light: #4a4542;
+  --column-light: #4a4441;
+  --column-dark: #2f2a27;
 }
 
 /* A faint edge so dark piece colours (obsidian, cacao) stand out on the dark board. Zero
@@ -1449,12 +1438,10 @@ button:focus-visible {
 .mobile-title {
   font-size: 30px;
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .mobile-subtitle {
   font-size: 12px;
-  text-transform: uppercase;
 }
 
 .mobile-actions {
